@@ -40,4 +40,4 @@ The backend is an empty skeleton (`main.ts` is empty, there is no Jest config, a
 
 - Read only `.env.example` for variable names. Never read or edit `.env` (CLAUDE.md security).
 - Every later server task builds on this one.
-- The smoke test only compiles the module graph, so it does not catch a missing HTTP platform; only the manual `pnpm dev` check did. A stronger smoke test (`NestFactory.create` + `app.init()`) is left for a follow-up.
+- The first smoke test only compiled the module graph, so it missed the absent HTTP platform; only the manual `pnpm dev` check caught it. `test/app.bootstrap.spec.ts` now builds the app through the same `createApp()` as `main.ts` and calls `app.init()`, so `make test` fails without a platform.
