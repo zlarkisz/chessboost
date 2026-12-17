@@ -46,3 +46,4 @@ Socket.IO with rooms `game:<id>`, acks and heartbeat ([ADR-0002](../adr/0002-soc
 ## Notes
 
 - Shares `game.gateway.ts` with T15 and T16, so those run after this task.
+- The server runs on `NodeAdapter` ([repo ADR 0004](../../../adr/0004-nestjs-node-adapter-for-http.md)). First confirm that `@nestjs/platform-socket.io` works on it; if it does not, revisit ADR 0004 instead of working around it in the gateway.
