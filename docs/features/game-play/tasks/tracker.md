@@ -5,7 +5,7 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status |
 |---|---|---|---|---|---|---|
-| T1 | [Bootstrap the NestJS server with Jest so make test, make arch and make typecheck pass](./t01-server-skeleton.md) | wiring | Gleb Bufin | M | — | todo |
+| T1 | [Bootstrap the NestJS server with Jest so make test, make arch and make typecheck pass](./t01-server-skeleton.md) | wiring | Gleb Bufin | M | — | done |
 | T2 | [Create the shared @chessboost/contracts package with typed Socket.IO events from events.md](./t02-shared-contracts-package.md) | wiring | Gleb Bufin | M | T1 | todo |
 | T3 | [Spike the deadline clock: TimeControl, Clock and the TimeSource port](./t03-clock-spike.md) | domain | Gleb Bufin | M | T1 | todo |
 | T4 | [Add the ChessRules port and its chess.js adapter](./t04-chess-rules-port.md) | infra | Gleb Bufin | M | T1 | todo |
