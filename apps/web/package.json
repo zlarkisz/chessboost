@@ -7,6 +7,7 @@
     "build": "nuxt build"
   },
   "dependencies": {
+    "@chessboost/contracts": "workspace:*",
     "@lucide/vue": "^1.66.0",
     "@vueuse/core": "^15.0.0",
     "class-variance-authority": "^0.7.1",
