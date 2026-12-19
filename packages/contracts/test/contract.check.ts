@@ -1,5 +1,6 @@
 import type {
   ClientToServerEvents,
+  ERROR_CODES,
   ErrorCode,
   GameSnapshot,
   ServerToClientEvents,
@@ -39,6 +40,11 @@ export const errorCodes = {
   'game.player_has_active_game': true,
   'game.internal_error': true,
 } satisfies Record<ErrorCode, true>;
+
+type MissingRuntimeCodes = Exclude<ErrorCode, (typeof ERROR_CODES)[number]>;
+export const runtimeCodesComplete: [MissingRuntimeCodes] extends [never]
+  ? true
+  : MissingRuntimeCodes = true;
 
 export const snapshotFields = {
   gameId: true,
