@@ -7,7 +7,7 @@ acs: []
 files_hint: ["packages/contracts/", "pnpm-workspace.yaml"]
 owner: "Gleb Bufin"
 estimate: "M"
-status: "todo"
+status: "done"
 ---
 
 # T2 — Create the shared @chessboost/contracts package with typed Socket.IO events from events.md
@@ -31,14 +31,15 @@ Server and web must compile against one set of message types, transcribed from [
 
 ## Definition of Done
 
-- [ ] The package typechecks.
-- [ ] A compile-time test (`satisfies` checks) asserts every events.md action and push name, all 14 error codes and every `GameSnapshot` field.
-- [ ] The server and the web app each import a type from `@chessboost/contracts`, and `make typecheck` plus the web typecheck stay green.
-- [ ] `make arch` is green.
-- [ ] lint + typecheck clean
+- [x] The package typechecks.
+- [x] A compile-time test (`satisfies` checks) asserts every events.md action and push name, all 14 error codes and every `GameSnapshot` field (`packages/contracts/test/contract.check.ts`); it also asserts that the runtime `ERROR_CODES` list holds every `ErrorCode`.
+- [x] The server and the web app each import a type from `@chessboost/contracts`, and `make typecheck` plus the web typecheck (`pnpm --filter @chessboost/web exec nuxi typecheck`) stay green.
+- [x] `make arch` is green.
+- [ ] lint + typecheck clean — typecheck clean; the repo has no lint target yet.
 
 ## Notes
 
 - On the server, import it only from `game/presentation`: `domain` imports nothing external (`.dependency-cruiser.cjs`), and message shapes live in `presentation` (`.claude/rules/game.md`).
 - Any later change to events.md updates this package in the same PR (bump `CONTRACT_VERSION` with the contract).
 - Dependencies: T14 and T18 depend on this task.
+- Build choice: `exports` points at the TS source (`./src/index.ts`), no `dist/`. Type-only imports work in both apps; a runtime import (e.g. `ERROR_CODES`) from the Nest server would need a build step — see T14.
