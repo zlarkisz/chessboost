@@ -41,7 +41,7 @@ The rematch belongs to game ([ADR-0007](../adr/0007-game-context-owns-rematch-an
   - close → both snapshots show no offer;
   - a player with another active game → `game.player_has_active_game`;
   - rematch on an aborted game → `game.rematch_not_allowed`.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

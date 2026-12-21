@@ -35,7 +35,7 @@ Covers [PRD AC-01..03](../PRD.md). Flows: `Critical flow 1` and `Promote a pawn`
   - a promotion choice emits the right UCI;
   - closing the picker emits nothing;
   - the sound plays once per new half-move.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

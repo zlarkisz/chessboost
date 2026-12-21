@@ -40,7 +40,7 @@ Reuse `GameScreen` / `GameBoard` / `PlayerClock` and the role tokens ([sad §4](
   - offline marker next to the opponent;
   - abort countdown shown instead of the main clock.
 - [ ] Typecheck is green.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

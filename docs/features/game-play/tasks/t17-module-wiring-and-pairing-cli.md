@@ -35,7 +35,7 @@ The composition root binds the ports ([ARCHITECTURE.md](../../../../ARCHITECTURE
 - [ ] The server boots against the local PostgreSQL and logs how many games it re-armed.
 - [ ] `create-pairing` creates a game that both players can `game:join`.
 - [ ] A boot test with an overdue game ends it exactly once.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

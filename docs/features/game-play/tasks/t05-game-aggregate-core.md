@@ -47,7 +47,7 @@ The aggregate owns position, clocks, status and game ends ([sad §5](../sad.md) 
   - AC-32 / AC-33: abort before a side's own first half-move;
   - AC-20: actions after the end are refused.
 - [ ] `make arch` is green.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

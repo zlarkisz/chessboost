@@ -39,7 +39,7 @@ Domain rules for [PRD US-03, US-04, US-09](../PRD.md). Flows: [sad §6](../sad.m
   - resign in the abort window is refused;
   - cancel after both first half-moves is refused.
 - [ ] `make arch` is green.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

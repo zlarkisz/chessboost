@@ -2,7 +2,7 @@
 id: T3
 title: "Spike the deadline clock: TimeControl, Clock and the TimeSource port"
 layer: "domain"
-deps: ["T1"]
+deps: ["T1", "T24"]
 acs: ["AC-07", "AC-10", "AC-32", "AC-33"]
 files_hint: ["apps/server/src/game/domain/clock/", "apps/server/src/game/domain/ports/time-source.ts"]
 owner: "Gleb Bufin"
@@ -16,7 +16,7 @@ status: "todo"
 
 The clock spike runs first ([PRD §8](../PRD.md), [sad §11](../sad.md)). Model: [ADR-0004](../adr/0004-deadline-clock-with-per-game-timer-rearmed-on-boot.md). Covers [PRD AC-07, AC-10, AC-32, AC-33](../PRD.md).
 
-**ACs:** AC-07, AC-10, AC-32, AC-33 ([PRD §5](../PRD.md)) · **Blocked by:** T1 · **Estimate:** M
+**ACs:** AC-07, AC-10, AC-32, AC-33 ([PRD §5](../PRD.md)) · **Blocked by:** T1, T24 · **Estimate:** M
 
 ## What
 
@@ -38,7 +38,7 @@ The clock spike runs first ([PRD §8](../PRD.md), [sad §11](../sad.md)). Model:
   - before a side's own first half-move its main clock does not run and the deadline is the abort window (AC-33);
   - the abort windows are 20 s for 3+2 / 5+0 and 60 s for 10+0 (AC-32).
 - [ ] `make arch` is green (domain imports nothing external).
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

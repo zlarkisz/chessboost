@@ -42,7 +42,7 @@ In-process bus, publish after commit, isolated handlers ([ADR-0006](../adr/0006-
   - `GameEnded` is published once;
   - `UuidV7IdGenerator` returns a valid UUID v7 (version nibble 7, RFC 9562 variant) and each id is greater than the previous one.
 - [ ] `make arch` is green: no cross-context imports.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

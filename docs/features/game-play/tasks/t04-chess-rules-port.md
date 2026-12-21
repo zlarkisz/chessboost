@@ -2,7 +2,7 @@
 id: T4
 title: "Add the ChessRules port and its chess.js adapter"
 layer: "infra"
-deps: ["T1"]
+deps: ["T1", "T24"]
 acs: ["AC-02", "AC-03", "AC-18"]
 files_hint: ["apps/server/src/game/domain/ports/chess-rules.ts", "apps/server/src/game/infrastructure/chess-js-rules.ts"]
 owner: "Gleb Bufin"
@@ -16,7 +16,7 @@ status: "todo"
 
 Move legality comes from chess.js behind a port ([ADR-0005](../adr/0005-chess-js-behind-chess-rules-port.md)). Covers [PRD AC-02, AC-03, AC-18](../PRD.md).
 
-**ACs:** AC-02, AC-03, AC-18 ([PRD §5](../PRD.md)) · **Blocked by:** T1 · **Estimate:** M
+**ACs:** AC-02, AC-03, AC-18 ([PRD §5](../PRD.md)) · **Blocked by:** T1, T24 · **Estimate:** M
 
 ## What
 
@@ -35,7 +35,7 @@ Move legality comes from chess.js behind a port ([ADR-0005](../adr/0005-chess-js
   - the repetition key drops the en passant square when that capture is pinned;
   - the half-move clock reaches 100 for the 50-move rule.
 - [ ] `make arch` is green.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

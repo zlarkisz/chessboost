@@ -41,7 +41,7 @@ Socket.IO with rooms `game:<id>`, acks and heartbeat ([ADR-0002](../adr/0002-soc
   - a move reaches every socket in the room as a `game:snapshot`, including a second tab;
   - an extra field is rejected;
   - after a disconnect, offline is pushed to the opponent.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

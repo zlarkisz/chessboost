@@ -2,7 +2,7 @@
 id: T7
 title: "Write the Drizzle schema for the 5 game-play tables, generate the migration and diff it against the staged SQL"
 layer: "migration"
-deps: ["T1"]
+deps: ["T1", "T24"]
 acs: ["AC-21", "AC-22b", "AC-29"]
 files_hint: ["apps/server/src/infrastructure/db/schema/", "apps/server/src/infrastructure/db/migrations/", "apps/server/src/infrastructure/db/connection.ts", "apps/server/drizzle.config.ts"]
 owner: "Gleb Bufin"
@@ -16,7 +16,7 @@ status: "todo"
 
 Tables from [data-model.md](../data-model.md). Migration rules from `.claude/rules/migrations.md` §Live migrations: live migrations are generated only by drizzle-kit, and the staged `.up.sql` files are the reviewed reference.
 
-**ACs:** AC-21, AC-22b, AC-29 ([PRD §5](../PRD.md)) · **Blocked by:** T1 · **Estimate:** M
+**ACs:** AC-21, AC-22b, AC-29 ([PRD §5](../PRD.md)) · **Blocked by:** T1, T24 · **Estimate:** M
 
 ## What
 
@@ -36,7 +36,7 @@ Tables from [data-model.md](../data-model.md). Migration rules from `.claude/rul
 - [ ] Every remaining difference is listed in the PR and is either fixed or explained (expected: drizzle-kit emits no `IF NOT EXISTS`).
 - [ ] `make migrate` succeeds on an empty database, and a second run is a no-op.
 - [ ] The staged files are unchanged, and the live `migrations/` folder contains only drizzle-kit output.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 
