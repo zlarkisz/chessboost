@@ -34,7 +34,7 @@ Vertical slice over the T6 domain rules. Actions `game:resign`, `game:cancel`, `
   - two simultaneous offers end the game exactly once;
   - resign in the abort window → `game.not_started`;
   - cancel → aborted with no result.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

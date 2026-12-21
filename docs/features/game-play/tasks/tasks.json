@@ -36,7 +36,8 @@
       "title": "Spike the deadline clock: TimeControl, Clock and the TimeSource port",
       "layer": "domain",
       "deps": [
-        "T1"
+        "T1",
+        "T24"
       ],
       "acs": [
         "AC-07",
@@ -55,7 +56,8 @@
       "title": "Add the ChessRules port and its chess.js adapter",
       "layer": "infra",
       "deps": [
-        "T1"
+        "T1",
+        "T24"
       ],
       "acs": [
         "AC-02",
@@ -127,7 +129,8 @@
       "title": "Write the Drizzle schema for the 5 game-play tables, generate the migration and diff it against the staged SQL",
       "layer": "migration",
       "deps": [
-        "T1"
+        "T1",
+        "T24"
       ],
       "acs": [
         "AC-21",
@@ -243,7 +246,8 @@
       "title": "Add the in-memory PresenceRegistry that counts a player's tabs per game",
       "layer": "app",
       "deps": [
-        "T1"
+        "T1",
+        "T24"
       ],
       "acs": [
         "AC-24",
@@ -259,7 +263,8 @@
       "title": "Add the CurrentPerson port and a dev-only adapter",
       "layer": "infra",
       "deps": [
-        "T1"
+        "T1",
+        "T24"
       ],
       "acs": [
         "AC-04",
@@ -374,7 +379,8 @@
       "title": "Add the useGame composable: typed socket, snapshot state, local countdown, commandId and acks",
       "layer": "ui",
       "deps": [
-        "T2"
+        "T2",
+        "T24"
       ],
       "acs": [
         "AC-07",
@@ -509,6 +515,27 @@
       "files_hint": [
         "apps/web/e2e/",
         "apps/server/test/e2e/"
+      ]
+    },
+    {
+      "id": "T24",
+      "title": "Add ESLint and a repo-wide make lint, and make typecheck cover server, contracts and web",
+      "layer": "wiring",
+      "deps": [
+        "T2"
+      ],
+      "acs": [],
+      "dod": "make lint is green on the current code and fails on an un-awaited async call, make typecheck covers server, contracts and web and fails on a web type error, and make arch is green",
+      "files_hint": [
+        "Makefile",
+        "pnpm-lock.yaml",
+        "apps/server/package.json",
+        "apps/server/eslint.config.mjs",
+        "apps/web/package.json",
+        "apps/web/eslint.config.mjs",
+        "apps/web/nuxt.config.ts",
+        "packages/contracts/package.json",
+        "packages/contracts/eslint.config.mjs"
       ]
     }
   ]

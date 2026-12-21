@@ -2,7 +2,7 @@
 id: T18
 title: "Add the useGame composable: typed socket, snapshot state, local countdown, commandId and acks"
 layer: "ui"
-deps: ["T2"]
+deps: ["T2", "T24"]
 acs: ["AC-07", "AC-27", "AC-27b", "AC-29"]
 files_hint: ["apps/web/app/composables/useGame.ts", "apps/web/vitest.config.ts", "apps/web/nuxt.config.ts"]
 owner: "Gleb Bufin"
@@ -16,7 +16,7 @@ status: "todo"
 
 One composable owns the live game state ([sad §4](../sad.md) UI-architecture). Rules for actions while disconnected: [ADR-0002](../adr/0002-socket-io-for-realtime-channel.md). Flow: `Critical flow 3`.
 
-**ACs:** AC-07, AC-27, AC-27b, AC-29 ([PRD §5](../PRD.md)) · **Blocked by:** T2 · **Estimate:** L
+**ACs:** AC-07, AC-27, AC-27b, AC-29 ([PRD §5](../PRD.md)) · **Blocked by:** T2, T24 · **Estimate:** L
 
 ## What
 
@@ -41,7 +41,7 @@ One composable owns the live game state ([sad §4](../sad.md) UI-architecture). 
   - an ack timeout keeps the move pending until the next snapshot;
   - a reconnect re-joins.
 - [ ] The web typecheck is green.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

@@ -40,7 +40,7 @@ One queue per game, persist before broadcast, and idempotent `commandId` ([ADR-0
   - a non-player and a non-existent game get an identical error;
   - a move racing the deadline is decided by game time (AC-10);
   - an accepted half-move hands `MoveMade` to the publisher after commit; a rejected command publishes nothing.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

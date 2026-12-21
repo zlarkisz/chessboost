@@ -2,7 +2,7 @@
 id: T12
 title: "Add the in-memory PresenceRegistry that counts a player's tabs per game"
 layer: "app"
-deps: ["T1"]
+deps: ["T1", "T24"]
 acs: ["AC-24", "AC-31"]
 files_hint: ["apps/server/src/game/application/presence-registry.ts"]
 owner: "Gleb Bufin"
@@ -16,7 +16,7 @@ status: "todo"
 
 Presence is owned by game and kept in memory ([ADR-0007](../adr/0007-game-context-owns-rematch-and-presence.md)). Covers [PRD AC-24, AC-31](../PRD.md).
 
-**ACs:** AC-24, AC-31 ([PRD §5](../PRD.md)) · **Blocked by:** T1 · **Estimate:** S
+**ACs:** AC-24, AC-31 ([PRD §5](../PRD.md)) · **Blocked by:** T1, T24 · **Estimate:** S
 
 ## What
 
@@ -34,7 +34,7 @@ Presence is owned by game and kept in memory ([ADR-0007](../adr/0007-game-contex
   - both close → exactly one offline transition;
   - a reconnect → online;
   - separate games are independent.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

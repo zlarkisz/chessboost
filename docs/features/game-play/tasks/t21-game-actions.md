@@ -40,7 +40,7 @@ Reuse `GameActions` and `AlertDialog` ([architecture-map](../../../architecture-
   - cancelling the dialog emits nothing (AC-12);
   - each draw state renders;
   - the blocked message is shown.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

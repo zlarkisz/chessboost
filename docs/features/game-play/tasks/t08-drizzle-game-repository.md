@@ -43,7 +43,7 @@ PostgreSQL is the source of truth, and each accepted action is one transaction (
   - a second active game for a player gives the typed error;
   - ending a game frees both players;
   - only one open rematch offer per game.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

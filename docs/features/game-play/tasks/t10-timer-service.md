@@ -37,7 +37,7 @@ Deadline clock with one timer per game, re-armed on boot ([ADR-0004](../adr/0004
   - the sweep catches a lost timer and logs WARN;
   - a timeout against insufficient mating material is a Draw;
   - an expired abort window aborts the game.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

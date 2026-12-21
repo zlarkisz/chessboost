@@ -37,7 +37,7 @@ Covers [PRD US-05, US-06, US-09](../PRD.md). Flows: `Rematch accepted` and `Rema
   - each rematch state;
   - New game emits `game:close_rematch` before navigating;
   - `game.player_has_active_game` shows its message.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 

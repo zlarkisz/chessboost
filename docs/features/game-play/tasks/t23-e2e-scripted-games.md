@@ -37,7 +37,7 @@ QG-1 and QG-3 need cross-component checks ([sad §10](../sad.md)), along with th
 - [ ] The e2e suite is green locally on `make dev`.
 - [ ] Each listed AC has one named scenario.
 - [ ] The timeout scenario asserts a lateness of ≤ 1 s.
-- [ ] lint + typecheck clean
+- [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 
