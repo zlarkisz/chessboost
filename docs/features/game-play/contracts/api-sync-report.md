@@ -12,7 +12,7 @@
 ## Decisions taken in this run (user)
 
 - Contract form: `events.md` only; no AsyncAPI file.
-- Pairing CLI (`create-pairing`, temporary, dev-only, match context): **no `cli.md`** — `cli` is not in `target_surfaces`; its only output, `MatchCreated`, is in events.md.
+- Pairing CLI (`create-pairing`, temporary, dev-only, in the game context until match ships — sad.md §5): **no `cli.md`** — `cli` is not in `target_surfaces`; its only output, `MatchCreated`, is in events.md.
 - Snapshot carries the position as `positionFen` (origin `games.position_fen`); the web parses it.
 - Follow-up (same day): payload fields unified to `camelCase` in both parts (column `snake_case` → field `camelCase`); error codes unchanged.
 - Six defensive branches with no §6 flow: **Accept as is** — contract-level guards (point 5).

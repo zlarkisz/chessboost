@@ -365,8 +365,8 @@
       "files_hint": [
         "apps/server/src/game/game.module.ts",
         "apps/server/src/app.module.ts",
-        "apps/server/src/match/match.module.ts",
-        "apps/server/src/match/presentation/create-pairing.cli.ts"
+        "apps/server/src/game/application/publish-dev-pairing.ts",
+        "apps/server/src/game/presentation/create-pairing.cli.ts"
       ]
     },
     {
