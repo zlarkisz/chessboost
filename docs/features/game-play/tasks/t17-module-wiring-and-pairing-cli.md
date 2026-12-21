@@ -4,7 +4,7 @@ title: "Bind game.module, re-arm timers on boot and add the temporary create-pai
 layer: "wiring"
 deps: ["T10", "T11", "T15", "T16"]
 acs: ["AC-06", "AC-29b"]
-files_hint: ["apps/server/src/game/game.module.ts", "apps/server/src/app.module.ts", "apps/server/src/match/match.module.ts", "apps/server/src/match/presentation/create-pairing.cli.ts"]
+files_hint: ["apps/server/src/game/game.module.ts", "apps/server/src/app.module.ts", "apps/server/src/game/application/publish-dev-pairing.ts", "apps/server/src/game/presentation/create-pairing.cli.ts"]
 owner: "Gleb Bufin"
 estimate: "M"
 status: "todo"
@@ -14,7 +14,7 @@ status: "todo"
 
 ## Why
 
-The composition root binds the ports ([ARCHITECTURE.md](../../../../ARCHITECTURE.md)). The temporary pairing CLI lives in match ([sad §5](../sad.md), [sad §11](../sad.md)).
+The composition root binds the ports ([ARCHITECTURE.md](../../../../ARCHITECTURE.md)). The temporary pairing CLI lives in game until the match feature ships ([sad §5](../sad.md), [sad §11](../sad.md)).
 
 **ACs:** AC-06, AC-29b ([PRD §5](../PRD.md)) · **Blocked by:** T10, T11, T15, T16 · **Estimate:** M
 
@@ -22,17 +22,16 @@ The composition root binds the ports ([ARCHITECTURE.md](../../../../ARCHITECTURE
 
 - `game.module.ts` binds every port to its implementation.
 - `OnApplicationBootstrap` → `TimerService.rearmAll()`.
-- `match/presentation` gets a dev-only `create-pairing` CLI:
+- `game/presentation` gets a dev-only `create-pairing` CLI. It calls the `PublishDevPairing` use case in `game/application`, which publishes `MatchCreated` through the `EventPublisher` port (T9), so the T11 handler creates the game by the real event path:
   - runs inside the server container only;
   - reads nicknames from the allowlist mapping;
-  - publishes `MatchCreated` through `shared/events`;
   - exposes no HTTP or WebSocket endpoint.
 
-**Files:** `apps/server/src/game/game.module.ts`, `apps/server/src/app.module.ts`, `apps/server/src/match/match.module.ts`, `apps/server/src/match/presentation/create-pairing.cli.ts`
+**Files:** `apps/server/src/game/game.module.ts`, `apps/server/src/app.module.ts`, `apps/server/src/game/application/publish-dev-pairing.ts`, `apps/server/src/game/presentation/create-pairing.cli.ts`
 
 ## Definition of Done
 
-- [ ] `make arch` is green: match does not import game.
+- [ ] `make arch` is green: the CLI goes presentation → application → `EventPublisher` port, no `shared/` import from presentation.
 - [ ] The server boots against the local PostgreSQL and logs how many games it re-armed.
 - [ ] `create-pairing` creates a game that both players can `game:join`.
 - [ ] A boot test with an overdue game ends it exactly once.
@@ -40,4 +39,4 @@ The composition root binds the ports ([ARCHITECTURE.md](../../../../ARCHITECTURE
 
 ## Notes
 
-- The CLI is removed when the match feature ships ([sad §11](../sad.md)).
+- The CLI is removed when the match feature ships ([sad §11](../sad.md)). `MatchCreated` belongs to match; game publishes it only through this temporary CLI. Where the `EventPublisher` port lives once two contexts publish is decided then, not now.

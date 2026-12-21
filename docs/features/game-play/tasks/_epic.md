@@ -8,7 +8,7 @@ Two paired players play one live, server-authoritative game of chess in the brow
 
 ## Scope
 
-- **In:** `game` context on the server (domain, application, infrastructure, presentation); the `shared/events` contracts; a new shared package `@chessboost/contracts` for the Socket.IO types; the Drizzle schema and the generated migration; the temporary `create-pairing` CLI in `match`; the web game route `/game/[id]`, the `useGame` composable and the game components. Surfaces: `backend-service`, `web-frontend` ([sad.md](../sad.md) frontmatter).
+- **In:** `game` context on the server (domain, application, infrastructure, presentation); the `shared/events` contracts; a new shared package `@chessboost/contracts` for the Socket.IO types; the Drizzle schema and the generated migration; the temporary `create-pairing` CLI (in `game` until the match feature ships); the web game route `/game/[id]`, the `useGame` composable and the game components. Surfaces: `backend-service`, `web-frontend` ([sad.md](../sad.md) frontmatter).
 - **Out** ([PRD §3](../PRD.md)): boosts, registration and «how players meet», rating, move list, legal-move hints, claim-draw, a disconnect timer, rematch after an abort, chat, spectators, replays, matchmaking, lag compensation.
 
 ## Task map
