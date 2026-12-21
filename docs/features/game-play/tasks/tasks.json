@@ -227,11 +227,15 @@
         "AC-32",
         "AC-34"
       ],
-      "dod": "tests pass for game creation from MatchCreated with GameStarted after commit, GameNotStarted on an active game, isolated consumer failure, and GameEnded once and never for an abort",
+      "dod": "tests pass for game creation from MatchCreated with GameStarted after commit, GameNotStarted on an active game, isolated consumer failure, GameEnded once and never for an abort, and UUID v7 ids that increase",
       "files_hint": [
         "apps/server/src/shared/events/",
         "apps/server/src/game/application/create-game-from-pairing.ts",
-        "apps/server/src/game/infrastructure/in-process-event-publisher.ts"
+        "apps/server/src/game/infrastructure/in-process-event-publisher.ts",
+        "apps/server/src/game/domain/ports/id-generator.ts",
+        "apps/server/src/game/infrastructure/uuid-v7-id-generator.ts",
+        "apps/server/package.json",
+        "pnpm-lock.yaml"
       ]
     },
     {
