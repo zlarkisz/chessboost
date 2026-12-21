@@ -15,7 +15,7 @@
 | T8 | [Implement DrizzleGameRepository with one transaction per action, a version check and the command ledger](./t08-drizzle-game-repository.md) | infra | Gleb Bufin | L | T6, T7 | todo |
 | T9 | [Build the per-game command queue and pipeline with MakeHalfMove and GetSnapshot](./t09-command-pipeline.md) | app | Gleb Bufin | L | T8 | todo |
 | T10 | [Add TimerService: one timer per game, CheckTime, re-arm on boot and the 5 s safety sweep](./t10-timer-service.md) | app | Gleb Bufin | M | T9 | todo |
-| T11 | [Publish integration events after commit and create games from MatchCreated](./t11-integration-events-and-game-creation.md) | app | Gleb Bufin | M | T9 | todo |
+| T11 | [Publish integration events after commit and create games from MatchCreated](./t11-integration-events-and-game-creation.md) | app | Gleb Bufin | M | T9, T10 | todo |
 | T12 | [Add the in-memory PresenceRegistry that counts a player's tabs per game](./t12-presence-registry.md) | app | Gleb Bufin | S | T1 | todo |
 | T13 | [Add the CurrentPerson port and a dev-only adapter](./t13-current-person-adapters.md) | infra | Gleb Bufin | S | T1 | todo |
 | T14 | [Build GameGateway: handshake identity, rooms, game:join, game:move, snapshots and presence](./t14-game-gateway-core.md) | ports | Gleb Bufin | L | T2, T9, T12, T13 | todo |

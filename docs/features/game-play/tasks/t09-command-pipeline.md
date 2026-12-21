@@ -4,7 +4,7 @@ title: "Build the per-game command queue and pipeline with MakeHalfMove and GetS
 layer: "app"
 deps: ["T8"]
 acs: ["AC-01", "AC-02", "AC-04", "AC-10", "AC-27b", "AC-29"]
-files_hint: ["apps/server/src/game/application/command-queue/", "apps/server/src/game/application/make-half-move.ts", "apps/server/src/game/application/get-snapshot.ts"]
+files_hint: ["apps/server/src/game/application/command-queue/", "apps/server/src/game/application/make-half-move.ts", "apps/server/src/game/application/get-snapshot.ts", "apps/server/src/game/application/event-publisher.ts", "apps/server/src/shared/events/"]
 owner: "Gleb Bufin"
 estimate: "L"
 status: "todo"
@@ -25,11 +25,12 @@ One queue per game, persist before broadcast, and idempotent `commandId` ([ADR-0
   - authorize: the person is one of the two players. A missing game and someone else's game return the same `game.not_found` (AC-04);
   - idempotency by `commandId`;
   - load → domain → save in one transaction;
-  - after commit: notify a `GameBroadcaster` port (implemented by the gateway in T14) and hand the events to the publisher (T11).
+  - after commit: notify a `GameBroadcaster` port (implemented by the gateway in T14) and hand the integration events — `MoveMade` after each accepted half-move, `GameEnded` once per game end, never for an abort (AC-34) — to the `EventPublisher` port, defined here. T11 supplies the in-process adapter; tests use a fake.
 - Use cases `MakeHalfMove` and `GetSnapshot`. The snapshot read model has clocks minus the elapsed time, `abortRemainingMs`, `lastMoveUci` and `drawBlocked`; the rematch fields stay null until T16.
 - Arm hook for the timer (T10).
+- `shared/events`: the `{type, version, occurredAt, data}` envelope and `MoveMade`, `GameEnded`. T11 adds the remaining events.
 
-**Files:** `apps/server/src/game/application/command-queue/`, `apps/server/src/game/application/make-half-move.ts`, `apps/server/src/game/application/get-snapshot.ts`
+**Files:** `apps/server/src/game/application/command-queue/`, `apps/server/src/game/application/make-half-move.ts`, `apps/server/src/game/application/get-snapshot.ts`, `apps/server/src/game/application/event-publisher.ts`, `apps/server/src/shared/events/`
 
 ## Definition of Done
 
@@ -37,7 +38,8 @@ One queue per game, persist before broadcast, and idempotent `commandId` ([ADR-0
   - two commands for one game run strictly in order;
   - the same `commandId` twice gives one half-move and the same ack;
   - a non-player and a non-existent game get an identical error;
-  - a move racing the deadline is decided by game time (AC-10).
+  - a move racing the deadline is decided by game time (AC-10);
+  - an accepted half-move hands `MoveMade` to the publisher after commit; a rejected command publishes nothing.
 - [ ] lint + typecheck clean
 
 ## Notes
