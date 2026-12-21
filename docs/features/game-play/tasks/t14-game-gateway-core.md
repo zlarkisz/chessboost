@@ -4,7 +4,7 @@ title: "Build GameGateway: handshake identity, rooms, game:join, game:move, snap
 layer: "ports"
 deps: ["T2", "T9", "T12", "T13"]
 acs: ["AC-01", "AC-02", "AC-04", "AC-05", "AC-27", "AC-29", "AC-30", "AC-31"]
-files_hint: ["apps/server/src/game/presentation/game.gateway.ts", "apps/server/src/game/presentation/dto/", "apps/server/src/game/presentation/error-mapping.ts"]
+files_hint: ["apps/server/src/game/presentation/game.gateway.ts", "apps/server/src/game/presentation/dto/", "apps/server/src/game/presentation/error-mapping.ts", "apps/server/package.json", "pnpm-lock.yaml"]
 owner: "Gleb Bufin"
 estimate: "L"
 status: "todo"
@@ -20,7 +20,7 @@ Socket.IO with rooms `game:<id>`, acks and heartbeat ([ADR-0002](../adr/0002-soc
 
 ## What
 
-- Install `@nestjs/websockets`, `@nestjs/platform-socket.io` and `socket.io`.
+- Install `@nestjs/websockets`, `@nestjs/platform-socket.io` and `socket.io` (`pnpm add` in `apps/server`), and `socket.io-client` as a dev dependency (`pnpm add -D socket.io-client`) for the integration tests.
 - The gateway is typed with `ClientToServerEvents` / `ServerToClientEvents` from `@chessboost/contracts` (T2).
 - Handshake → `CurrentPerson`. On failure, `connect_error` with `auth.unauthenticated`.
 - `game:join` → authorize, join room `game:<id>`, register presence, ack with the snapshot and `you`.
@@ -31,7 +31,7 @@ Socket.IO with rooms `game:<id>`, acks and heartbeat ([ADR-0002](../adr/0002-soc
 - Heartbeat: `pingInterval` + `pingTimeout` < 10 s.
 - Structured logs with `gameId`, `halfMove`, `commandId` and the accept time.
 
-**Files:** `apps/server/src/game/presentation/game.gateway.ts`, `apps/server/src/game/presentation/dto/`, `apps/server/src/game/presentation/error-mapping.ts`
+**Files:** `apps/server/src/game/presentation/game.gateway.ts`, `apps/server/src/game/presentation/dto/`, `apps/server/src/game/presentation/error-mapping.ts`, `apps/server/package.json`, `pnpm-lock.yaml`
 
 ## Definition of Done
 

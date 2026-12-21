@@ -4,7 +4,7 @@ title: "Implement DrizzleGameRepository with one transaction per action, a versi
 layer: "infra"
 deps: ["T6", "T7"]
 acs: ["AC-21", "AC-22b", "AC-25b", "AC-27b", "AC-29", "AC-29b"]
-files_hint: ["apps/server/src/game/domain/ports/game-repository.ts", "apps/server/src/game/infrastructure/drizzle-game-repository.ts"]
+files_hint: ["apps/server/src/game/domain/ports/game-repository.ts", "apps/server/src/game/infrastructure/drizzle-game-repository.ts", "Makefile", "apps/server/package.json", ".env.example"]
 owner: "Gleb Bufin"
 estimate: "L"
 status: "todo"
@@ -31,12 +31,14 @@ PostgreSQL is the source of truth, and each accepted action is one transaction (
 - Delete the `player_active_games` rows on end or abort.
 - `rematch_offers`: insert, close, find open.
 - `listActive()` for boot.
+- Test database: `TEST_DATABASE_URL` in `.env.example` (name only) pointing to a separate `chessboost_test` database in the same Postgres container. `make test` first starts Postgres (`docker compose up -d --wait postgres`), creates `chessboost_test` if it does not exist and applies the migrations to it — idempotent, safe to run twice. The server `test` script loads variables with Node's `--env-file-if-exists=../../.env` (no `dotenv`). Each integration test truncates the game-play tables first; the dev database is never touched.
 
-**Files:** `apps/server/src/game/domain/ports/game-repository.ts`, `apps/server/src/game/infrastructure/drizzle-game-repository.ts`
+**Files:** `apps/server/src/game/domain/ports/game-repository.ts`, `apps/server/src/game/infrastructure/drizzle-game-repository.ts`, `Makefile`, `apps/server/package.json`, `.env.example`
 
 ## Definition of Done
 
-- [ ] Integration tests on the real PostgreSQL from `make dev` (test database) pass for:
+- [ ] `make test` prepares `chessboost_test` (create if missing + migrate) and is idempotent: running it twice in a row is green both times.
+- [ ] Integration tests on the real PostgreSQL (the `chessboost_test` database) pass for:
   - a full round-trip of every column;
   - a version conflict is detected;
   - a duplicate `commandId` is detected;
@@ -47,4 +49,5 @@ PostgreSQL is the source of truth, and each accepted action is one transaction (
 
 ## Notes
 
-- The test database comes from a variable named in `.env.example`. Never read `.env`.
+- The test database comes from `TEST_DATABASE_URL`, named in `.env.example`. Never read `.env`.
+- The Claude sandbox cannot read `.env` by design (`sandbox.filesystem.denyRead`), so the integration tests cannot connect from inside it. An agent loop proves unit tests, `make lint` and `make typecheck`; the integration DoD items are proven by a person running `make test` outside the sandbox. Put that split into the `/goal` or Ralph condition — do not loop on a connection error.

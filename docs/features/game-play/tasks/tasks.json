@@ -161,10 +161,13 @@
         "AC-29",
         "AC-29b"
       ],
-      "dod": "integration tests on real PostgreSQL pass for round-trip, version conflict, duplicate commandId, one active game per player, release on end, and one open rematch offer per game",
+      "dod": "integration tests on real PostgreSQL pass for round-trip, version conflict, duplicate commandId, one active game per player, release on end, and one open rematch offer per game, on a chessboost_test database that make test prepares idempotently",
       "files_hint": [
         "apps/server/src/game/domain/ports/game-repository.ts",
-        "apps/server/src/game/infrastructure/drizzle-game-repository.ts"
+        "apps/server/src/game/infrastructure/drizzle-game-repository.ts",
+        "Makefile",
+        "apps/server/package.json",
+        ".env.example"
       ]
     },
     {
@@ -300,7 +303,9 @@
       "files_hint": [
         "apps/server/src/game/presentation/game.gateway.ts",
         "apps/server/src/game/presentation/dto/",
-        "apps/server/src/game/presentation/error-mapping.ts"
+        "apps/server/src/game/presentation/error-mapping.ts",
+        "apps/server/package.json",
+        "pnpm-lock.yaml"
       ]
     },
     {
