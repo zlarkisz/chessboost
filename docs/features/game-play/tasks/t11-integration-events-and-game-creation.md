@@ -4,7 +4,7 @@ title: "Publish integration events after commit and create games from MatchCreat
 layer: "app"
 deps: ["T9", "T10"]
 acs: ["AC-06", "AC-21", "AC-22b", "AC-25b", "AC-32", "AC-34"]
-files_hint: ["apps/server/src/shared/events/", "apps/server/src/game/application/create-game-from-pairing.ts", "apps/server/src/game/infrastructure/in-process-event-publisher.ts"]
+files_hint: ["apps/server/src/shared/events/", "apps/server/src/game/application/create-game-from-pairing.ts", "apps/server/src/game/infrastructure/in-process-event-publisher.ts", "apps/server/src/game/domain/ports/id-generator.ts", "apps/server/src/game/infrastructure/uuid-v7-id-generator.ts", "apps/server/package.json", "pnpm-lock.yaml"]
 owner: "Gleb Bufin"
 estimate: "M"
 status: "todo"
@@ -26,10 +26,11 @@ In-process bus, publish after commit, isolated handlers ([ADR-0006](../adr/0006-
   - insert the game and `player_active_games`;
   - close the open rematch offers of both players (AC-25b);
   - after commit, arm the abort timer (the window starts at creation, AC-32) and publish `GameStarted`.
+- `IdGenerator` port (abstract class in `domain/ports`) and `UuidV7IdGenerator` in `infrastructure` on the `uuid` package (`pnpm add uuid` in `apps/server`): new game ids are UUID v7, generated before the insert ([repo ADR 0003](../../../adr/0003-uuid-v7-for-entity-ids.md)). T16 reuses it for the rematch game.
 - A unique violation → `GameNotStarted { matchId, reason }`.
 - End to end with the real adapter: `MoveMade` and `GameEnded` that T9 hands to the port reach consumers; `GameEnded` once, never for an abort (AC-34). The abort timer comes from T10.
 
-**Files:** `apps/server/src/shared/events/`, `apps/server/src/game/application/create-game-from-pairing.ts`, `apps/server/src/game/infrastructure/in-process-event-publisher.ts`
+**Files:** `apps/server/src/shared/events/`, `apps/server/src/game/application/create-game-from-pairing.ts`, `apps/server/src/game/infrastructure/in-process-event-publisher.ts`, `apps/server/src/game/domain/ports/id-generator.ts`, `apps/server/src/game/infrastructure/uuid-v7-id-generator.ts`, `apps/server/package.json`, `pnpm-lock.yaml`
 
 ## Definition of Done
 
@@ -38,7 +39,8 @@ In-process bus, publish after commit, isolated handlers ([ADR-0006](../adr/0006-
   - a player with an active game gets `GameNotStarted` and no game is created;
   - a throwing consumer does not fail the action;
   - an aborted game publishes no `GameEnded`;
-  - `GameEnded` is published once.
+  - `GameEnded` is published once;
+  - `UuidV7IdGenerator` returns a valid UUID v7 (version nibble 7, RFC 9562 variant) and each id is greater than the previous one.
 - [ ] `make arch` is green: no cross-context imports.
 - [ ] lint + typecheck clean
 
