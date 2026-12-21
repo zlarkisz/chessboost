@@ -52,6 +52,7 @@ flowchart LR
     T8 --> T9
     T9 --> T10
     T9 --> T11
+    T10 --> T11
     T1 --> T12
     T1 --> T13
     T2 --> T14
@@ -92,7 +93,7 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](./task
 | T8 | [game repository](./t08-drizzle-game-repository.md) | infra | T6, T7 | integration tests on real PostgreSQL pass for round-trip, version conflict, duplicate commandId, one active game per player, release on end, and one open rematch offer per game |
 | T9 | [command pipeline](./t09-command-pipeline.md) | app | T8 | application tests pass for strict per-game ordering, idempotent commandId, identical not-found for non-players, and the move-vs-deadline race decided by game time |
 | T10 | [timers](./t10-timer-service.md) | app | T9 | tests with fake scheduler and time pass for one Timeout per deadline, exactly one end after a simulated restart, the sweep catching a lost timer, the timeout draw by material, and abort on window expiry |
-| T11 | [events + game creation](./t11-integration-events-and-game-creation.md) | app | T9 | tests pass for game creation from MatchCreated with GameStarted after commit, GameNotStarted on an active game, isolated consumer failure, and GameEnded once and never for an abort |
+| T11 | [events + game creation](./t11-integration-events-and-game-creation.md) | app | T9, T10 | tests pass for game creation from MatchCreated with GameStarted after commit, GameNotStarted on an active game, isolated consumer failure, and GameEnded once and never for an abort |
 | T12 | [presence](./t12-presence-registry.md) | app | T1 | unit tests pass for multi-tab online counting, a single offline transition, reconnect and per-game isolation |
 | T13 | [CurrentPerson](./t13-current-person-adapters.md) | infra | T1 | tests pass for a dev identity resolving to the player and a handshake without an identity being unauthenticated; the dev adapter refuses production · Cloudflare Access adapter deferred → [T13-CF](./deferred/cf-access-adapter.md) |
 | T14 | [gateway core](./t14-game-gateway-core.md) | ports | T2, T9, T12, T13 | socket integration tests pass for identical not-found, unauthenticated rejection, room-wide snapshot after a move incl. a second tab, unknown-field rejection, and the offline push |

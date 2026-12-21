@@ -179,11 +179,13 @@
         "AC-27b",
         "AC-29"
       ],
-      "dod": "application tests pass for strict per-game ordering, idempotent commandId, identical not-found for non-players, and the move-vs-deadline race decided by game time",
+      "dod": "application tests pass for strict per-game ordering, idempotent commandId, identical not-found for non-players, the move-vs-deadline race decided by game time, and MoveMade handed to the publisher after commit with nothing published for a rejected command",
       "files_hint": [
         "apps/server/src/game/application/command-queue/",
         "apps/server/src/game/application/make-half-move.ts",
-        "apps/server/src/game/application/get-snapshot.ts"
+        "apps/server/src/game/application/get-snapshot.ts",
+        "apps/server/src/game/application/event-publisher.ts",
+        "apps/server/src/shared/events/"
       ]
     },
     {
@@ -214,7 +216,8 @@
       "title": "Publish integration events after commit and create games from MatchCreated",
       "layer": "app",
       "deps": [
-        "T9"
+        "T9",
+        "T10"
       ],
       "acs": [
         "AC-06",
@@ -227,7 +230,6 @@
       "dod": "tests pass for game creation from MatchCreated with GameStarted after commit, GameNotStarted on an active game, isolated consumer failure, and GameEnded once and never for an abort",
       "files_hint": [
         "apps/server/src/shared/events/",
-        "apps/server/src/game/application/event-publisher.ts",
         "apps/server/src/game/application/create-game-from-pairing.ts",
         "apps/server/src/game/infrastructure/in-process-event-publisher.ts"
       ]
