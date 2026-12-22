@@ -4,7 +4,7 @@ title: "Bind game.module, re-arm timers on boot and add the temporary create-pai
 layer: "wiring"
 deps: ["T10", "T11", "T15", "T16"]
 acs: ["AC-06", "AC-29b"]
-files_hint: ["apps/server/src/game/game.module.ts", "apps/server/src/app.module.ts", "apps/server/src/game/application/publish-dev-pairing.ts", "apps/server/src/game/presentation/create-pairing.cli.ts"]
+files_hint: ["apps/server/src/game/game.module.ts", "apps/server/src/app.module.ts", "apps/server/src/game/application/publish-dev-pairing.ts", "apps/server/src/game/presentation/create-pairing.cli.ts", "apps/server/package.json"]
 owner: "Gleb Bufin"
 estimate: "M"
 status: "todo"
@@ -23,11 +23,11 @@ The composition root binds the ports ([ARCHITECTURE.md](../../../../ARCHITECTURE
 - `game.module.ts` binds every port to its implementation.
 - `OnApplicationBootstrap` → `TimerService.rearmAll()`.
 - `game/presentation` gets a dev-only `create-pairing` CLI. It calls the `PublishDevPairing` use case in `game/application`, which publishes `MatchCreated` through the `EventPublisher` port (T9), so the T11 handler creates the game by the real event path:
-  - runs inside the server container only;
+  - in production (NAS) runs only inside the server container; in dev and e2e it runs on the host as a server package script: `pnpm --filter @chessboost/server create-pairing <white> <black>`;
   - reads nicknames from the allowlist mapping;
   - exposes no HTTP or WebSocket endpoint.
 
-**Files:** `apps/server/src/game/game.module.ts`, `apps/server/src/app.module.ts`, `apps/server/src/game/application/publish-dev-pairing.ts`, `apps/server/src/game/presentation/create-pairing.cli.ts`
+**Files:** `apps/server/src/game/game.module.ts`, `apps/server/src/app.module.ts`, `apps/server/src/game/application/publish-dev-pairing.ts`, `apps/server/src/game/presentation/create-pairing.cli.ts`, `apps/server/package.json`
 
 ## Definition of Done
 
