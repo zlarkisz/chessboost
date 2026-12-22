@@ -27,7 +27,7 @@ In-process bus, publish after commit, isolated handlers ([ADR-0006](../adr/0006-
   - close the open rematch offers of both players (AC-25b);
   - after commit, arm the abort timer (the window starts at creation, AC-32) and publish `GameStarted`.
 - `IdGenerator` port (abstract class in `domain/ports`) and `UuidV7IdGenerator` in `infrastructure` on the `uuid` package (`pnpm add uuid` in `apps/server`): new game ids are UUID v7, generated before the insert ([repo ADR 0003](../../../adr/0003-uuid-v7-for-entity-ids.md)). T16 reuses it for the rematch game.
-- A unique violation → `GameNotStarted { matchId, reason }`.
+- `PlayerHasActiveGame` → `GameNotStarted { matchId, reason }`. `DuplicateMatch` (the same `MatchCreated` delivered twice) → ignored, no event (events.md, idempotency). Both outcomes come typed from the T8 repository.
 - End to end with the real adapter: `MoveMade` and `GameEnded` that T9 hands to the port reach consumers; `GameEnded` once, never for an abort (AC-34). The abort timer comes from T10.
 
 **Files:** `apps/server/src/shared/events/`, `apps/server/src/game/application/create-game-from-pairing.ts`, `apps/server/src/game/infrastructure/in-process-event-publisher.ts`, `apps/server/src/game/domain/ports/id-generator.ts`, `apps/server/src/game/infrastructure/uuid-v7-id-generator.ts`, `apps/server/package.json`, `pnpm-lock.yaml`
@@ -37,6 +37,7 @@ In-process bus, publish after commit, isolated handlers ([ADR-0006](../adr/0006-
 - [ ] Tests pass for:
   - `MatchCreated` creates one game with the right players and time control, and `GameStarted` follows the commit;
   - a player with an active game gets `GameNotStarted` and no game is created;
+  - the same `MatchCreated` twice creates one game and publishes nothing for the second;
   - a throwing consumer does not fail the action;
   - an aborted game publishes no `GameEnded`;
   - `GameEnded` is published once;

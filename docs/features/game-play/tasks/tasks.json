@@ -162,7 +162,7 @@
         "AC-29",
         "AC-29b"
       ],
-      "dod": "integration tests on real PostgreSQL pass for round-trip, version conflict, duplicate commandId, one active game per player, release on end, and one open rematch offer per game, on a chessboost_test database that make test prepares idempotently",
+      "dod": "integration tests on real PostgreSQL pass for round-trip, repetition keys on reload, version conflict, duplicate commandId with findCommandOutcome, DuplicateMatch vs PlayerHasActiveGame, all-or-nothing acceptRematch, one active game per player, release on end, and one open rematch offer per game, on a chessboost_test database that make test prepares idempotently",
       "files_hint": [
         "apps/server/src/game/domain/ports/game-repository.ts",
         "apps/server/src/game/infrastructure/drizzle-game-repository.ts",
@@ -234,7 +234,7 @@
         "AC-32",
         "AC-34"
       ],
-      "dod": "tests pass for game creation from MatchCreated with GameStarted after commit, GameNotStarted on an active game, isolated consumer failure, GameEnded once and never for an abort, and UUID v7 ids that increase",
+      "dod": "tests pass for game creation from MatchCreated with GameStarted after commit, GameNotStarted on an active game, a duplicate MatchCreated ignored, isolated consumer failure, GameEnded once and never for an abort, and UUID v7 ids that increase",
       "files_hint": [
         "apps/server/src/shared/events/",
         "apps/server/src/game/application/create-game-from-pairing.ts",
@@ -355,7 +355,8 @@
       "dod": "socket integration tests pass for one new swapped-colour game on agreement, double press as one offer, refusal while the offerer is offline, close, active-game refusal and no rematch after an abort",
       "files_hint": [
         "apps/server/src/game/application/rematch/",
-        "apps/server/src/game/presentation/game.gateway.ts"
+        "apps/server/src/game/presentation/game.gateway.ts",
+        "apps/server/src/game/application/get-snapshot.ts"
       ]
     },
     {
