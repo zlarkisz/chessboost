@@ -4,7 +4,7 @@ title: "Add the useGame composable: typed socket, snapshot state, local countdow
 layer: "ui"
 deps: ["T2", "T24"]
 acs: ["AC-07", "AC-27", "AC-27b", "AC-29"]
-files_hint: ["apps/web/app/composables/useGame.ts", "apps/web/vitest.config.ts", "apps/web/nuxt.config.ts"]
+files_hint: ["apps/web/app/composables/useGame.ts", "apps/web/vitest.config.ts", "apps/web/nuxt.config.ts", "apps/web/package.json", "pnpm-lock.yaml"]
 owner: "Gleb Bufin"
 estimate: "L"
 status: "todo"
@@ -20,7 +20,8 @@ One composable owns the live game state ([sad §4](../sad.md) UI-architecture). 
 
 ## What
 
-- Install `socket.io-client`. Add a web test runner (vitest, unless plan-tests chooses otherwise) and `test` / `typecheck` scripts.
+- Install in `apps/web`: `pnpm add socket.io-client` and `pnpm add -D vitest @nuxt/test-utils @vue/test-utils happy-dom`.
+- Test harness for the whole web branch: `vitest.config.ts` with `defineVitestConfig` from `@nuxt/test-utils/config` and `environment: 'nuxt'` (happy-dom), so Nuxt auto-imports, the `~`/`@` aliases and the shadcn components resolve in tests. Components are mounted with `mountSuspended`. A `test` script in `apps/web`, so `make test` (`pnpm -r test`) runs it. The web typecheck is part of `make typecheck` (T24).
 - Set `routeRules: { "/game/**": { ssr: false } }`.
 - `useGame(id)` uses the typed socket from `@chessboost/contracts`:
   - connect and `game:join`; state comes from `game:snapshot`;
@@ -30,7 +31,7 @@ One composable owns the live game state ([sad §4](../sad.md) UI-architecture). 
   - no ack → the half-move stays pending until the next snapshot;
   - on reconnect → `game:join` again.
 
-**Files:** `apps/web/app/composables/useGame.ts`, `apps/web/vitest.config.ts`, `apps/web/nuxt.config.ts`
+**Files:** `apps/web/app/composables/useGame.ts`, `apps/web/vitest.config.ts`, `apps/web/nuxt.config.ts`, `apps/web/package.json`, `pnpm-lock.yaml`
 
 ## Definition of Done
 
@@ -40,9 +41,10 @@ One composable owns the live game state ([sad §4](../sad.md) UI-architecture). 
   - while disconnected an action is refused locally and nothing is emitted;
   - an ack timeout keeps the move pending until the next snapshot;
   - a reconnect re-joins.
-- [ ] The web typecheck is green.
+- [ ] Harness smoke test: `mountSuspended` mounts the existing `GameScreen.vue` with a `GameView` fixture and finds its board; `make test` runs it.
 - [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 
-- Depends only on T2, not on server code, so the web branch runs in parallel with the server.
+- Depends only on T2 and T24, not on server code, so the web branch runs in parallel with the server.
+- T19–T22 reuse this harness and install no test packages of their own.

@@ -39,4 +39,5 @@ Covers [PRD AC-01..03](../PRD.md). Flows: `Critical flow 1` and `Promote a pawn`
 
 ## Notes
 
+- Component tests use the T18 harness (`@nuxt/test-utils`, `mountSuspended`); install no test packages here.
 - Does not touch `GameScreen.vue`, so it can run in parallel with T21 and T22.

@@ -393,11 +393,13 @@
         "AC-27b",
         "AC-29"
       ],
-      "dod": "composable tests with a fake socket pass for snapshot state, active-side countdown, no emit while disconnected, pending on ack timeout and re-join on reconnect; web typecheck is green",
+      "dod": "composable tests with a fake socket pass for snapshot state, active-side countdown, no emit while disconnected, pending on ack timeout and re-join on reconnect, and a harness smoke test mounts GameScreen.vue; make typecheck (incl. web) is green",
       "files_hint": [
         "apps/web/app/composables/useGame.ts",
         "apps/web/vitest.config.ts",
-        "apps/web/nuxt.config.ts"
+        "apps/web/nuxt.config.ts",
+        "apps/web/package.json",
+        "pnpm-lock.yaml"
       ]
     },
     {
