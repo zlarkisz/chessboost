@@ -26,7 +26,7 @@
 | T19 | [Add the /game/[id] page that maps GameSnapshot to GameView, with skeleton and presence](./t19-game-page-and-snapshot-mapping.md) | ui | Gleb Bufin | M | T18 | todo |
 | T20 | [Send half-moves from the board, roll back rejected ones, add the promotion picker and the move sound](./t20-board-moves-and-promotion.md) | ui | Gleb Bufin | M | T19 | todo |
 | T21 | [Wire GameActions: resign with confirmation, the draw offer states and Cancel in the abort window](./t21-game-actions.md) | ui | Gleb Bufin | M | T19, T20 | todo |
-| T22 | [Add the result screen with end-reason texts, the aborted state, Rematch and New game](./t22-result-screen-and-rematch.md) | ui | Gleb Bufin | L | T19 | todo |
+| T22 | [Add the result screen with end-reason texts, the aborted state, Rematch and New game](./t22-result-screen-and-rematch.md) | ui | Gleb Bufin | L | T19, T21 | todo |
 | T23 | [Run end-to-end scripted games through two browser sessions against the real server and database](./t23-e2e-scripted-games.md) | tests | Gleb Bufin | L | T17, T20, T21, T22 | todo |
 | T24 | [Add ESLint and a repo-wide make lint, and make typecheck cover server, contracts and web](./t24-lint-and-repo-typecheck.md) | wiring | Gleb Bufin | S | T2 | todo |
 

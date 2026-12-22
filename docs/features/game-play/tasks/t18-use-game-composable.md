@@ -24,7 +24,8 @@ One composable owns the live game state ([sad §4](../sad.md) UI-architecture). 
 - Test harness for the whole web branch: `vitest.config.ts` with `defineVitestConfig` from `@nuxt/test-utils/config` and `environment: 'nuxt'` (happy-dom), so Nuxt auto-imports, the `~`/`@` aliases and the shadcn components resolve in tests. Components are mounted with `mountSuspended`. `test` and `test:unit` scripts in `apps/web` (`vitest run`; `make test-unit` from T24 picks up `test:unit` — no database needed); `exclude: ['e2e/**']`, so T23's Playwright specs stay out. The web typecheck is part of `make typecheck` (T24).
 - Set `routeRules: { "/game/**": { ssr: false } }`.
 - `useGame(id)` uses the typed socket from `@chessboost/contracts`:
-  - connect and `game:join`; state comes from `game:snapshot`;
+  - connect with `withCredentials: true` and `game:join`; the identity is the cookie the browser already carries (Cloudflare in production, `dev_player_id` in dev — T13); the client never sends an identity of its own;
+  - state comes from `game:snapshot`; also exposes `you` (from the `game:join` ack), `presence` (from snapshots and the `game:presence` push) and `notFound` (a join rejected with `game.not_found`);
   - local countdown with monotonic time from receipt, active side only;
   - `commandId = crypto.randomUUID()` per action;
   - actions are sent only while connected, with an ack and a timeout. There is no emit buffer and no resend;
@@ -40,7 +41,8 @@ One composable owns the live game state ([sad §4](../sad.md) UI-architecture). 
   - the countdown runs only for the active side;
   - while disconnected an action is refused locally and nothing is emitted;
   - an ack timeout keeps the move pending until the next snapshot;
-  - a reconnect re-joins.
+  - a reconnect re-joins;
+  - `you` comes from the join ack, a `game:presence` push updates `presence`, and a `game.not_found` rejection sets `notFound`.
 - [ ] Harness smoke test: `mountSuspended` mounts the existing `GameScreen.vue` with a `GameView` fixture and finds its board; `make test-unit` and `make test` run it.
 - [ ] `vitest.config.ts` excludes `e2e/**`, so the Playwright specs of T23 never run under Vitest.
 - [ ] `make lint` and `make typecheck` are green.

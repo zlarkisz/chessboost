@@ -21,7 +21,7 @@ QG-1 and QG-3 need cross-component checks ([sad §10](../sad.md)), along with th
 ## What
 
 - Runner: Playwright. Install in `apps/web`: `pnpm add -D @playwright/test` and the PostgreSQL driver T7 installs (for the database assertions); then `pnpm exec playwright install chromium` — a browser download, run by a person (the sandbox has no network).
-- Two isolated browser contexts = two players, each with its own dev identity (T13 adapter), against the real server and PostgreSQL.
+- Two isolated browser contexts = two players, each context sets its own `dev_player_id` cookie (T13 adapter), against the real server and PostgreSQL.
 - Harness: the suite starts the server and web itself (not `make dev`), so the restart scenario can stop and start the server mid-game. Pairs come from the T17 CLI script (`pnpm --filter @chessboost/server create-pairing <white> <black>`).
 - `make e2e`: starts Postgres, recreates `chessboost_e2e` (drop, create, migrate) — a fresh database per run, as test-plan requires — then runs Playwright.
 - Scenarios:

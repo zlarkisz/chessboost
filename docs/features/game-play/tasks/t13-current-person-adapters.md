@@ -22,7 +22,7 @@ Identity comes from Cloudflare Access until the auth feature exists ([ADR-0008](
 
 - `CurrentPerson` port: resolve a player id from the handshake, or report the connection as unauthenticated.
 - A dev-only adapter:
-  - resolves the player id the local session presents;
+  - reads the `dev_player_id` cookie from the Socket.IO handshake headers — the same shape as the production adapter reading the Cloudflare cookie, so the web code is identical in dev and production;
   - a handshake without an identity is unauthenticated;
   - refuses to bind in production.
 
@@ -31,11 +31,12 @@ Identity comes from Cloudflare Access until the auth feature exists ([ADR-0008](
 ## Definition of Done
 
 - [ ] Tests pass for:
-  - a handshake with a dev identity resolves to the player;
+  - a handshake with a `dev_player_id` cookie resolves to that player;
   - a handshake without an identity is unauthenticated;
   - the dev adapter throws when bound with `NODE_ENV=production`.
 - [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
 
+- Setting the cookie: manually in dev through the browser DevTools; in e2e each Playwright context sets its own (T23). Cookies on `localhost` are shared across ports, so web and server on different ports both see it.
 - Not in scope: the Cloudflare Access JWT adapter — see [deferred/cf-access-adapter.md](./deferred/cf-access-adapter.md).

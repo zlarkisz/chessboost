@@ -32,7 +32,7 @@ Derived from [`data-model.md`](../data-model.md) (fields, bounds, enums), [`sad.
 
 ### Handshake (authentication)
 
-- Identity: the Cloudflare Access session the browser already carries (`CF_Authorization` cookie / `Cf-Access-Jwt-Assertion`), read by the `CurrentPerson` port (game-play [ADR-0008](../adr/0008-cloudflare-access-identity-until-auth-feature.md)). The adapter verifies signature + audience; the email never leaves the adapter. Local dev: dev-only adapter.
+- Identity: the Cloudflare Access session the browser already carries (`CF_Authorization` cookie / `Cf-Access-Jwt-Assertion`), read by the `CurrentPerson` port (game-play [ADR-0008](../adr/0008-cloudflare-access-identity-until-auth-feature.md)). The adapter verifies signature + audience; the email never leaves the adapter. Local dev: dev-only adapter that reads a `dev_player_id` cookie from the handshake headers (same transport as the Cloudflare cookie, so the client code is identical; refuses to bind in production).
 - The handshake carries **no** game data and no client-chosen identity.
 - Failure → Socket.IO `connect_error` with `data: Error` (`auth.unauthenticated`); the client asks the person to sign in again (§6 `Open a game` — `alt identity invalid`). A person who is not signed in never reaches the page — Cloudflare's login screen handles AC-05.
 

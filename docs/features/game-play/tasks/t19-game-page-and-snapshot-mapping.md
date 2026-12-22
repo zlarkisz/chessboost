@@ -26,7 +26,8 @@ Reuse `GameScreen` / `GameBoard` / `PlayerClock` and the role tokens ([sad §4](
   - `lastMoveUci` → last move;
   - nickname, and rating only when present;
   - board orientation from `you`;
-  - clocks, presence markers, and the `abortRemainingMs` countdown in place of the main clock.
+  - clocks, presence markers, and the `abortRemainingMs` countdown in place of the main clock;
+  - `status`, `result`, `drawOfferedBy`, `drawBlocked`, `rematchOfferedBy`, `rematchGameId` — `GameView` gets these fields here, so T21 and T22 do not touch the types or the mapper.
 - Skeleton (empty board, inactive clocks) until the first snapshot. A not-found state for `game.not_found`.
 - `GameView` gets an optional rating and presence. Boost fields stay empty. `MoveList` is hidden (PRD §3 non-goal).
 
@@ -34,12 +35,11 @@ Reuse `GameScreen` / `GameBoard` / `PlayerClock` and the role tokens ([sad §4](
 
 ## Definition of Done
 
-- [ ] `snapshotToView` unit tests (FEN fixtures, missing rating, Black orientation) pass.
+- [ ] `snapshotToView` unit tests (FEN fixtures, missing rating, Black orientation, every status / result / draw / rematch field) pass.
 - [ ] Component tests pass:
   - skeleton before the first snapshot;
   - offline marker next to the opponent;
   - abort countdown shown instead of the main clock.
-- [ ] Typecheck is green.
 - [ ] `make lint` and `make typecheck` are green.
 
 ## Notes
