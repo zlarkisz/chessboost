@@ -44,5 +44,6 @@ Reuse `GameActions` and `AlertDialog` ([architecture-map](../../../architecture-
 
 ## Notes
 
+- Component tests use the T18 harness (`@nuxt/test-utils`, `mountSuspended`); install no test packages here.
 - Shares `GameScreen.vue` with T22, so the two run in sequence.
 - UI copy comes from `docs/design/`.

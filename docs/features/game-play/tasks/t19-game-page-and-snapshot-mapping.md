@@ -44,4 +44,5 @@ Reuse `GameScreen` / `GameBoard` / `PlayerClock` and the role tokens ([sad §4](
 
 ## Notes
 
+- Component tests use the T18 harness (`@nuxt/test-utils`, `mountSuspended`); install no test packages here.
 - Role tokens only, never palette values (`docs/design/design-system.md`). Follow `.claude/rules/web-design.md`.

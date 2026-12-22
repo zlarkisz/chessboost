@@ -41,4 +41,5 @@ Covers [PRD US-05, US-06, US-09](../PRD.md). Flows: `Rematch accepted` and `Rema
 
 ## Notes
 
+- Component tests use the T18 harness (`@nuxt/test-utils`, `mountSuspended`); install no test packages here.
 - Runs after T21 in the `GameScreen.vue` lane.
