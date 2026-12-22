@@ -21,7 +21,7 @@ One composable owns the live game state ([sad §4](../sad.md) UI-architecture). 
 ## What
 
 - Install in `apps/web`: `pnpm add socket.io-client` and `pnpm add -D vitest @nuxt/test-utils @vue/test-utils happy-dom`.
-- Test harness for the whole web branch: `vitest.config.ts` with `defineVitestConfig` from `@nuxt/test-utils/config` and `environment: 'nuxt'` (happy-dom), so Nuxt auto-imports, the `~`/`@` aliases and the shadcn components resolve in tests. Components are mounted with `mountSuspended`. A `test` script in `apps/web`, so `make test` (`pnpm -r test`) runs it. The web typecheck is part of `make typecheck` (T24).
+- Test harness for the whole web branch: `vitest.config.ts` with `defineVitestConfig` from `@nuxt/test-utils/config` and `environment: 'nuxt'` (happy-dom), so Nuxt auto-imports, the `~`/`@` aliases and the shadcn components resolve in tests. Components are mounted with `mountSuspended`. `test` and `test:unit` scripts in `apps/web` (`vitest run`; `make test-unit` from T24 picks up `test:unit` — no database needed); `exclude: ['e2e/**']`, so T23's Playwright specs stay out. The web typecheck is part of `make typecheck` (T24).
 - Set `routeRules: { "/game/**": { ssr: false } }`.
 - `useGame(id)` uses the typed socket from `@chessboost/contracts`:
   - connect and `game:join`; state comes from `game:snapshot`;
@@ -41,7 +41,8 @@ One composable owns the live game state ([sad §4](../sad.md) UI-architecture). 
   - while disconnected an action is refused locally and nothing is emitted;
   - an ack timeout keeps the move pending until the next snapshot;
   - a reconnect re-joins.
-- [ ] Harness smoke test: `mountSuspended` mounts the existing `GameScreen.vue` with a `GameView` fixture and finds its board; `make test` runs it.
+- [ ] Harness smoke test: `mountSuspended` mounts the existing `GameScreen.vue` with a `GameView` fixture and finds its board; `make test-unit` and `make test` run it.
+- [ ] `vitest.config.ts` excludes `e2e/**`, so the Playwright specs of T23 never run under Vitest.
 - [ ] `make lint` and `make typecheck` are green.
 
 ## Notes

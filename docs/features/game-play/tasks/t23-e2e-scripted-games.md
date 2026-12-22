@@ -45,5 +45,5 @@ QG-1 and QG-3 need cross-component checks ([sad §10](../sad.md)), along with th
 ## Notes
 
 - Latency emulation (150 ms RTT) belongs to the scripted games, not to this suite ([sad §10](../sad.md)).
-- Real time: the 3+2 timeout scenario alone takes ≈ 3 min, so the suite runs for minutes. Keep it out of `make test`.
+- Real time: the 3+2 timeout scenario alone takes ≈ 3 min, so the suite runs for minutes. It stays out of `make test`: Jest ignores `apps/server/test/e2e/` (T8) and Vitest excludes `e2e/**` (T18).
 - Runs outside the Claude sandbox only (browser binary, `.env`, local ports). In an agent loop the agent proves `make lint` / `make typecheck` and that the suite compiles; a person runs `make e2e`. Put that split into the `/goal` or Ralph condition.

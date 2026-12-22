@@ -4,7 +4,7 @@ title: "Implement DrizzleGameRepository with one transaction per action, a versi
 layer: "infra"
 deps: ["T6", "T7"]
 acs: ["AC-21", "AC-22b", "AC-25b", "AC-27b", "AC-29", "AC-29b"]
-files_hint: ["apps/server/src/game/domain/ports/game-repository.ts", "apps/server/src/game/infrastructure/drizzle-game-repository.ts", "Makefile", "apps/server/package.json", ".env.example"]
+files_hint: ["apps/server/src/game/domain/ports/game-repository.ts", "apps/server/src/game/infrastructure/drizzle-game-repository.ts", "Makefile", "apps/server/package.json", ".env.example", "apps/server/jest.config.ts"]
 owner: "Gleb Bufin"
 estimate: "L"
 status: "todo"
@@ -34,13 +34,16 @@ PostgreSQL is the source of truth, and each accepted action is one transaction (
 - `findRematchGameId(previousGameId)` for the snapshot's `rematchGameId`.
 - `acceptRematch(...)` in one transaction: record the accept command on the ended game, close the offer, insert the new game (`previous_game_id`, swapped colours) and its `player_active_games` rows; the same two typed outcomes as create.
 - `listActive()` for boot.
-- Test database: `TEST_DATABASE_URL` in `.env.example` (name only) pointing to a separate `chessboost_test` database in the same Postgres container. `make test` first starts Postgres (`docker compose up -d --wait postgres`), creates `chessboost_test` if it does not exist and applies the migrations to it — idempotent, safe to run twice. The server `test` script loads variables with Node's `--env-file-if-exists=../../.env` (no `dotenv`). Each integration test truncates the game-play tables first; the dev database is never touched.
+- Test database: `TEST_DATABASE_URL` in `.env.example` (name only) pointing to a separate `chessboost_test` database in the same Postgres container. `make test` first starts Postgres (`docker compose up -d --wait postgres`), creates `chessboost_test` if it does not exist and applies the migrations to it — idempotent, safe to run twice. The server test scripts load variables with Node's `--env-file-if-exists=../../.env` (no `dotenv`). Each integration test truncates the game-play tables first; the dev database is never touched.
+- Test split (Jest projects in `jest.config.ts`): unit tests are `*.spec.ts` and never touch a database; integration tests are `*.int-spec.ts`; `test/e2e/` is ignored by Jest (T23 runs it). Scripts `test:unit` and `test:int`; `test` runs both.
+- `make test-unit` (created by T24) keeps running unit tests only: narrow the server `test:unit` to `*.spec.ts`. `make test`: prepares `chessboost_test`, then unit + integration.
 
-**Files:** `apps/server/src/game/domain/ports/game-repository.ts`, `apps/server/src/game/infrastructure/drizzle-game-repository.ts`, `Makefile`, `apps/server/package.json`, `.env.example`
+**Files:** `apps/server/src/game/domain/ports/game-repository.ts`, `apps/server/src/game/infrastructure/drizzle-game-repository.ts`, `Makefile`, `apps/server/package.json`, `.env.example`, `apps/server/jest.config.ts`
 
 ## Definition of Done
 
 - [ ] `make test` prepares `chessboost_test` (create if missing + migrate) and is idempotent: running it twice in a row is green both times.
+- [ ] `make test-unit` is green with Docker stopped and no `.env`, and runs no `*.int-spec.ts` and nothing under `test/e2e/`.
 - [ ] Integration tests on the real PostgreSQL (the `chessboost_test` database) pass for:
   - a full round-trip of every column;
   - a version conflict is detected;
@@ -56,4 +59,4 @@ PostgreSQL is the source of truth, and each accepted action is one transaction (
 ## Notes
 
 - The test database comes from `TEST_DATABASE_URL`, named in `.env.example`. Never read `.env`.
-- The Claude sandbox cannot read `.env` by design (`sandbox.filesystem.denyRead`), so the integration tests cannot connect from inside it. An agent loop proves unit tests, `make lint` and `make typecheck`; the integration DoD items are proven by a person running `make test` outside the sandbox. Put that split into the `/goal` or Ralph condition — do not loop on a connection error.
+- The Claude sandbox cannot read `.env` by design (`sandbox.filesystem.denyRead`), so the integration tests cannot connect from inside it. Rule for every later `/goal` or Ralph condition: the agent proves `make test-unit`, `make lint` and `make typecheck`; a person runs `make test` (integration) and `make e2e` outside the sandbox. Do not loop on a connection error.

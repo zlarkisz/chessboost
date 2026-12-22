@@ -143,7 +143,10 @@
         "apps/server/src/infrastructure/db/schema/",
         "apps/server/src/infrastructure/db/migrations/",
         "apps/server/src/infrastructure/db/connection.ts",
-        "apps/server/drizzle.config.ts"
+        "apps/server/drizzle.config.ts",
+        "apps/server/src/main.ts",
+        "apps/server/package.json",
+        "pnpm-lock.yaml"
       ]
     },
     {
@@ -162,13 +165,14 @@
         "AC-29",
         "AC-29b"
       ],
-      "dod": "integration tests on real PostgreSQL pass for round-trip, repetition keys on reload, version conflict, duplicate commandId with findCommandOutcome, DuplicateMatch vs PlayerHasActiveGame, all-or-nothing acceptRematch, one active game per player, release on end, and one open rematch offer per game, on a chessboost_test database that make test prepares idempotently",
+      "dod": "integration tests on real PostgreSQL pass for round-trip, repetition keys on reload, version conflict, duplicate commandId with findCommandOutcome, DuplicateMatch vs PlayerHasActiveGame, all-or-nothing acceptRematch, one active game per player, release on end, and one open rematch offer per game, on a chessboost_test database that make test prepares idempotently; make test-unit runs without Docker or .env",
       "files_hint": [
         "apps/server/src/game/domain/ports/game-repository.ts",
         "apps/server/src/game/infrastructure/drizzle-game-repository.ts",
         "Makefile",
         "apps/server/package.json",
-        ".env.example"
+        ".env.example",
+        "apps/server/jest.config.ts"
       ]
     },
     {
@@ -541,7 +545,7 @@
         "T2"
       ],
       "acs": [],
-      "dod": "make lint is green on the current code and fails on an un-awaited async call, make typecheck covers server, contracts and web and fails on a web type error, and make arch is green",
+      "dod": "make lint is green on the current code and fails on an un-awaited async call, make typecheck covers server, contracts and web and fails on a web type error, make arch is green, and make test-unit runs without Docker",
       "files_hint": [
         "Makefile",
         "pnpm-lock.yaml",
