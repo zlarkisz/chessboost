@@ -186,6 +186,8 @@ Coverage: **41 / 41 ACs** mapped; 0 uncovered.
 
 Scenarios 6 and 7 extend T23's list; T23 already allows plan-tests to pick the runner and scenarios.
 
+Runner: Playwright (`@playwright/test`) — two isolated browser contexts per scenario; run with `make e2e`, which recreates a fresh `chessboost_e2e` database each time.
+
 ## Edge cases / error paths
 
 Dedicated error / authorization rows above: AC-02, AC-04, AC-05, AC-15, AC-20, AC-22b, AC-24b, AC-32b (refusals). Additional boundaries implied by the PRD and the SAD:

@@ -376,7 +376,8 @@
         "apps/server/src/game/game.module.ts",
         "apps/server/src/app.module.ts",
         "apps/server/src/game/application/publish-dev-pairing.ts",
-        "apps/server/src/game/presentation/create-pairing.cli.ts"
+        "apps/server/src/game/presentation/create-pairing.cli.ts",
+        "apps/server/package.json"
       ]
     },
     {
@@ -518,10 +519,14 @@
         "AC-31",
         "AC-32"
       ],
-      "dod": "the e2e suite is green locally with one named scenario per listed AC, including timeout lateness of at most 1 s with both players offline",
+      "dod": "make e2e is green: a fresh chessboost_e2e database, server and web started by the suite, Playwright with one named scenario per listed AC, including timeout lateness of at most 1 s with both players offline",
       "files_hint": [
         "apps/web/e2e/",
-        "apps/server/test/e2e/"
+        "apps/server/test/e2e/",
+        "apps/web/playwright.config.ts",
+        "apps/web/package.json",
+        "Makefile",
+        "pnpm-lock.yaml"
       ]
     },
     {
