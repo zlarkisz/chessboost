@@ -24,6 +24,7 @@ Every task's DoD asked for "lint + typecheck clean", but the repo had no linter 
 - Web: the `@nuxt/eslint` module in `nuxt.config.ts` and `eslint.config.mjs` built with `withNuxt()`. Run `nuxi prepare` before the first lint — it generates `.nuxt/eslint.config.mjs`. Install: `pnpm add -D eslint @nuxt/eslint` in `apps/web`.
 - A `lint` script in each of the three packages; `make lint` runs `pnpm -r lint`.
 - `make typecheck` covers the server, `@chessboost/contracts` and web (`nuxi typecheck`).
+- `make test-unit` runs `pnpm -r test:unit` — unit tests only, no Docker, no `.env`, safe inside the Claude sandbox. Add a server `test:unit` script (Jest; today every test is a unit test). Later tasks add their own `test:unit` scripts (T18 for web) and T8 narrows the server one.
 - Fix what the linter finds in the T1/T2 code. Do not disable rules to make it pass.
 
 **Files:** `Makefile`, `pnpm-lock.yaml`, `apps/server/package.json`, `apps/server/eslint.config.mjs`, `apps/web/package.json`, `apps/web/eslint.config.mjs`, `apps/web/nuxt.config.ts`, `packages/contracts/package.json`, `packages/contracts/eslint.config.mjs`
@@ -34,6 +35,7 @@ Every task's DoD asked for "lint + typecheck clean", but the repo had no linter 
 - [ ] Mutation check: an un-awaited async call in `apps/server/src` makes `make lint` fail; remove it afterwards.
 - [ ] `make typecheck` is green and covers all three packages: a type error in web makes it fail.
 - [ ] `make arch` is green.
+- [ ] `make test-unit` is green with Docker stopped.
 
 ## Notes
 
