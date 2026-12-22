@@ -23,7 +23,7 @@ One queue per game, persist before broadcast, and idempotent `commandId` ([ADR-0
 - `GameCommandQueue`: one ordered chain per `gameId`.
 - Pipeline steps:
   - authorize: the person is one of the two players. A missing game and someone else's game return the same `game.not_found` (AC-04);
-  - idempotency by `commandId`;
+  - idempotency by `commandId`: look up `findCommandOutcome` (T8) **before** the domain runs; a repeat returns the stored outcome and current snapshot;
   - load → domain → save in one transaction;
   - after commit: notify a `GameBroadcaster` port (implemented by the gateway in T14) and hand the integration events — `MoveMade` after each accepted half-move, `GameEnded` once per game end, never for an abort (AC-34) — to the `EventPublisher` port, defined here. T11 supplies the in-process adapter; tests use a fake.
 - Use cases `MakeHalfMove` and `GetSnapshot`. The snapshot read model has clocks minus the elapsed time, `abortRemainingMs`, `lastMoveUci` and `drawBlocked`; the rematch fields stay null until T16.

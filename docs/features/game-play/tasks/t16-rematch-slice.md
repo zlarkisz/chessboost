@@ -4,7 +4,7 @@ title: "Wire the rematch end to end: offer, accept into a new game, close"
 layer: "ports"
 deps: ["T11", "T14"]
 acs: ["AC-22", "AC-22b", "AC-23", "AC-24", "AC-24b", "AC-25", "AC-25b", "AC-26"]
-files_hint: ["apps/server/src/game/application/rematch/", "apps/server/src/game/presentation/game.gateway.ts"]
+files_hint: ["apps/server/src/game/application/rematch/", "apps/server/src/game/presentation/game.gateway.ts", "apps/server/src/game/application/get-snapshot.ts"]
 owner: "Gleb Bufin"
 estimate: "L"
 status: "todo"
@@ -27,10 +27,10 @@ The rematch belongs to game ([ADR-0007](../adr/0007-game-context-owns-rematch-an
   - both players must be online, otherwise `game.opponent_offline` and the offer stays;
   - one transaction: new game with the same time control and swapped colours, `previous_game_id`, close the offer, active-game check (`game.player_has_active_game`);
   - after commit: `GameStarted` and arm the abort timer.
-- The snapshot fills `rematchOfferedBy` / `rematchGameId`.
+- The snapshot fills `rematchOfferedBy` / `rematchGameId` (edit `get-snapshot.ts` from T9; `rematchGameId` via the T8 `findRematchGameId`). The accept transaction is the T8 `acceptRematch`; T16 does not change the repository port.
 - Gateway handlers `game:offer_rematch`, `game:accept_rematch`, `game:close_rematch`.
 
-**Files:** `apps/server/src/game/application/rematch/`, `apps/server/src/game/presentation/game.gateway.ts`
+**Files:** `apps/server/src/game/application/rematch/`, `apps/server/src/game/presentation/game.gateway.ts`, `apps/server/src/game/application/get-snapshot.ts`
 
 ## Definition of Done
 

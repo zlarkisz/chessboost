@@ -20,16 +20,19 @@ PostgreSQL is the source of truth, and each accepted action is one transaction (
 
 ## What
 
-- `GameRepository` port.
-- Load a game by id, with the last half-move and the open rematch offer.
+- `GameRepository` port. T8 owns its whole surface: T9, T11 and T16 use these operations and do not edit the port or the adapter.
+- Load a game by id, with the last half-move, the repetition keys of its half-moves (`half_moves.repetition_key`, for threefold repetition — AC-18, ADR-0003 (b)) and the open rematch offer.
+- `findCommandOutcome(gameId, commandId)`: the stored outcome of an already accepted command, looked up **before** the domain runs (T9 idempotency, AC-29).
 - Save in one transaction:
   - update `games` where `version` matches (0 rows → conflict);
   - insert into `half_moves`;
   - insert into `game_commands` (a duplicate `commandId` → returns the original outcome).
-- Create a game: insert `games` + `player_active_games`. A PK violation becomes a typed `PlayerHasActiveGame`.
+- Create a game: insert `games` + `player_active_games`. Two typed outcomes: a `player_active_games` PK violation → `PlayerHasActiveGame`; a `games.match_id` unique violation → `DuplicateMatch` (T11 ignores it, no event).
 - Close the open rematch offers of given players inside the same transaction (AC-25b).
 - Delete the `player_active_games` rows on end or abort.
 - `rematch_offers`: insert, close, find open.
+- `findRematchGameId(previousGameId)` for the snapshot's `rematchGameId`.
+- `acceptRematch(...)` in one transaction: record the accept command on the ended game, close the offer, insert the new game (`previous_game_id`, swapped colours) and its `player_active_games` rows; the same two typed outcomes as create.
 - `listActive()` for boot.
 - Test database: `TEST_DATABASE_URL` in `.env.example` (name only) pointing to a separate `chessboost_test` database in the same Postgres container. `make test` first starts Postgres (`docker compose up -d --wait postgres`), creates `chessboost_test` if it does not exist and applies the migrations to it — idempotent, safe to run twice. The server `test` script loads variables with Node's `--env-file-if-exists=../../.env` (no `dotenv`). Each integration test truncates the game-play tables first; the dev database is never touched.
 
@@ -41,7 +44,10 @@ PostgreSQL is the source of truth, and each accepted action is one transaction (
 - [ ] Integration tests on the real PostgreSQL (the `chessboost_test` database) pass for:
   - a full round-trip of every column;
   - a version conflict is detected;
-  - a duplicate `commandId` is detected;
+  - a duplicate `commandId` is detected, and `findCommandOutcome` returns the original outcome;
+  - a reloaded game returns the repetition keys of all its half-moves in order;
+  - a duplicate `matchId` gives `DuplicateMatch`, a busy player gives `PlayerHasActiveGame`;
+  - `acceptRematch` is all-or-nothing (a busy player leaves the offer open and no new game), and `findRematchGameId` finds the new game;
   - a second active game for a player gives the typed error;
   - ending a game frees both players;
   - only one open rematch offer per game.
