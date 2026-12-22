@@ -4,7 +4,7 @@ title: "Spike the deadline clock: TimeControl, Clock and the TimeSource port"
 layer: "domain"
 deps: ["T1", "T24"]
 acs: ["AC-07", "AC-10", "AC-32", "AC-33"]
-files_hint: ["apps/server/src/game/domain/clock/", "apps/server/src/game/domain/ports/time-source.ts"]
+files_hint: ["apps/server/src/game/domain/clock/", "apps/server/src/game/domain/ports/time-source.ts", "apps/server/src/game/infrastructure/system-time-source.ts"]
 owner: "Gleb Bufin"
 estimate: "M"
 status: "todo"
@@ -25,10 +25,10 @@ The clock spike runs first ([PRD §8](../PRD.md), [sad §11](../sad.md)). Model:
 - Deadline: `turnStartedAt` + remaining time, or `turnStartedAt` + the abort window before the side to move has made its own first half-move. White's window starts at creation; Black's starts after White's first half-move.
 - `applyHalfMove(at)`: subtract the elapsed time and add the increment after every half-move, the first one included.
 - `isExpired(at)`: the decision uses the game's own time.
-- `TimeSource` port (abstract class).
-- Pure TypeScript, no npm imports.
+- `TimeSource` port (abstract class) and `SystemTimeSource` in `infrastructure` (wall-clock `now()`), which T17 binds.
+- Pure TypeScript, no npm imports (the domain part).
 
-**Files:** `apps/server/src/game/domain/clock/`, `apps/server/src/game/domain/ports/time-source.ts`
+**Files:** `apps/server/src/game/domain/clock/`, `apps/server/src/game/domain/ports/time-source.ts`, `apps/server/src/game/infrastructure/system-time-source.ts`
 
 ## Definition of Done
 

@@ -48,7 +48,8 @@
       "dod": "clock unit tests with a fake TimeSource pass for the increment (3+2 gives 3:02), the deadline boundary, the not-yet-running main clock and the 20 s / 60 s abort windows",
       "files_hint": [
         "apps/server/src/game/domain/clock/",
-        "apps/server/src/game/domain/ports/time-source.ts"
+        "apps/server/src/game/domain/ports/time-source.ts",
+        "apps/server/src/game/infrastructure/system-time-source.ts"
       ]
     },
     {
@@ -209,7 +210,7 @@
         "AC-32",
         "AC-33"
       ],
-      "dod": "tests with fake scheduler and time pass for one Timeout per deadline, exactly one end after a simulated restart, the sweep catching a lost timer, the timeout draw by material, and abort on window expiry",
+      "dod": "tests with fake scheduler and time pass for one Timeout per deadline, exactly one end after a simulated restart, the sweep catching a lost timer, the timeout draw by material, and abort on window expiry, and a game created after boot by another process gets a timer from the next sweep",
       "files_hint": [
         "apps/server/src/game/application/timer-service.ts",
         "apps/server/src/game/application/check-time.ts",
@@ -371,11 +372,10 @@
         "AC-06",
         "AC-29b"
       ],
-      "dod": "make arch is green, the server boots and re-arms timers, create-pairing produces a joinable game, and an overdue game ends exactly once on boot",
+      "dod": "make arch is green, the server boots and re-arms timers, create-pairing (own process, no event) writes a game both players can join and the running server arms its timer within one sweep, and an overdue game ends exactly once on boot",
       "files_hint": [
         "apps/server/src/game/game.module.ts",
         "apps/server/src/app.module.ts",
-        "apps/server/src/game/application/publish-dev-pairing.ts",
         "apps/server/src/game/presentation/create-pairing.cli.ts",
         "apps/server/package.json"
       ]
