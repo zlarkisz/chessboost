@@ -4,7 +4,7 @@ title: "Wire GameActions: resign with confirmation, the draw offer states and Ca
 layer: "ui"
 deps: ["T19", "T20"]
 acs: ["AC-11", "AC-12", "AC-13", "AC-14", "AC-14b", "AC-15", "AC-32b"]
-files_hint: ["apps/web/app/components/game/GameActions.vue", "apps/web/app/components/game/GameScreen.vue"]
+files_hint: ["apps/web/app/components/game/GameActions.vue", "apps/web/app/components/game/GameScreen.vue", "apps/web/app/pages/game/[id].vue"]
 owner: "Gleb Bufin"
 estimate: "M"
 status: "todo"
@@ -29,8 +29,9 @@ Reuse `GameActions` and `AlertDialog` ([architecture-map](../../../architecture-
   - the own offer is waiting → shown as offered;
   - declined → a notice;
   - `game.draw_offer_blocked` → the message «you can offer a draw again after your next half-move».
+- Wiring: `GameScreen` emits cancel / resign / offer, accept, decline draw; `pages/game/[id].vue` calls the matching `useGame` actions. The draw state comes from `GameView` (T19).
 
-**Files:** `apps/web/app/components/game/GameActions.vue`, `apps/web/app/components/game/GameScreen.vue`
+**Files:** `apps/web/app/components/game/GameActions.vue`, `apps/web/app/components/game/GameScreen.vue`, `apps/web/app/pages/game/[id].vue`
 
 ## Definition of Done
 
@@ -45,5 +46,5 @@ Reuse `GameActions` and `AlertDialog` ([architecture-map](../../../architecture-
 ## Notes
 
 - Component tests use the T18 harness (`@nuxt/test-utils`, `mountSuspended`); install no test packages here.
-- Second in the `GameScreen.vue` lane (T20 → T21 → T22).
+- Second in the `GameScreen.vue` / game page lane (T20 → T21 → T22).
 - UI copy comes from `docs/design/`.
