@@ -441,7 +441,9 @@
       "files_hint": [
         "apps/web/app/components/game/GameBoard.vue",
         "apps/web/app/components/game/PromotionPicker.vue",
-        "apps/web/public/sounds/"
+        "apps/web/public/sounds/",
+        "apps/web/app/components/game/GameScreen.vue",
+        "apps/web/app/pages/game/[id].vue"
       ]
     },
     {
@@ -449,7 +451,8 @@
       "title": "Wire GameActions: resign with confirmation, the draw offer states and Cancel in the abort window",
       "layer": "ui",
       "deps": [
-        "T19"
+        "T19",
+        "T20"
       ],
       "acs": [
         "AC-11",

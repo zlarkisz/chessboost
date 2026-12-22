@@ -2,7 +2,7 @@
 id: T21
 title: "Wire GameActions: resign with confirmation, the draw offer states and Cancel in the abort window"
 layer: "ui"
-deps: ["T19"]
+deps: ["T19", "T20"]
 acs: ["AC-11", "AC-12", "AC-13", "AC-14", "AC-14b", "AC-15", "AC-32b"]
 files_hint: ["apps/web/app/components/game/GameActions.vue", "apps/web/app/components/game/GameScreen.vue"]
 owner: "Gleb Bufin"
@@ -16,7 +16,7 @@ status: "todo"
 
 Reuse `GameActions` and `AlertDialog` ([architecture-map](../../../architecture-map.md) §Frontend). Covers [PRD US-03, US-04, AC-32b](../PRD.md).
 
-**ACs:** AC-11, AC-12, AC-13, AC-14, AC-14b, AC-15, AC-32b ([PRD §5](../PRD.md)) · **Blocked by:** T19 · **Estimate:** M
+**ACs:** AC-11, AC-12, AC-13, AC-14, AC-14b, AC-15, AC-32b ([PRD §5](../PRD.md)) · **Blocked by:** T19, T20 · **Estimate:** M
 
 ## What
 
@@ -45,5 +45,5 @@ Reuse `GameActions` and `AlertDialog` ([architecture-map](../../../architecture-
 ## Notes
 
 - Component tests use the T18 harness (`@nuxt/test-utils`, `mountSuspended`); install no test packages here.
-- Shares `GameScreen.vue` with T22, so the two run in sequence.
+- Second in the `GameScreen.vue` lane (T20 → T21 → T22).
 - UI copy comes from `docs/design/`.

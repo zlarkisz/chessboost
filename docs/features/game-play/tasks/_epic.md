@@ -78,6 +78,7 @@ flowchart LR
     T18 --> T19
     T19 --> T20
     T19 --> T21
+    T20 --> T21
     T19 --> T22
     T17 --> T23
     T20 --> T23
@@ -111,7 +112,7 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](./task
 | T18 | [useGame](./t18-use-game-composable.md) | ui | T2, T24 | composable tests with a fake socket pass for snapshot state, active-side countdown, no emit while disconnected, pending on ack timeout and re-join on reconnect; web typecheck is green |
 | T19 | [game page](./t19-game-page-and-snapshot-mapping.md) | ui | T18 | snapshotToView unit tests and page component tests pass for skeleton, rating-optional players, orientation, offline marker and the abort countdown |
 | T20 | [board moves](./t20-board-moves-and-promotion.md) | ui | T19 | component tests pass for rollback on rejection, promotion UCI, closing the picker emitting nothing, and one sound per new half-move |
-| T21 | [game actions](./t21-game-actions.md) | ui | T19 | component tests pass for Cancel-only in the abort window, confirmed resign, dialog cancel emitting nothing, each draw state and the blocked message |
+| T21 | [game actions](./t21-game-actions.md) | ui | T19, T20 | component tests pass for Cancel-only in the abort window, confirmed resign, dialog cancel emitting nothing, each draw state and the blocked message |
 | T22 | [result + rematch UI](./t22-result-screen-and-rematch.md) | ui | T19 | component tests pass for every end-reason text, the aborted state, each rematch state, close-before-navigate on New game and the active-game message |
 | T23 | [e2e scripted games](./t23-e2e-scripted-games.md) | tests | T17, T20, T21, T22 | the e2e suite is green locally with one named scenario per listed AC, including timeout lateness of at most 1 s with both players offline |
 | T24 | [lint + repo-wide typecheck](./t24-lint-and-repo-typecheck.md) | wiring | T2 | make lint is green and fails on an un-awaited async call, make typecheck covers server, contracts and web, make arch is green |
@@ -119,7 +120,7 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](./task
 **Serialization lanes** (overlapping `files_hint`):
 - `game/domain/game.ts`: T5 → T6.
 - `game/presentation/game.gateway.ts`: T14 → T15 → T16.
-- `components/game/GameScreen.vue`: T21 → T22.
+- `components/game/GameScreen.vue`: T20 → T21 → T22.
 - Migration lane: T7 only.
 T20 runs in parallel with T21 and T22.
 
