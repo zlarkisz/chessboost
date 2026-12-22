@@ -217,7 +217,7 @@ No `eventId`: consumers dedupe by `gameId` (+ `number` for `MoveMade`) as ADR-00
 
 ### Event: `match.created.v1` — `MatchCreated` (consumed)
 
-- **Producer:** match context; until it ships, the temporary dev-only pairing CLI in `game/presentation` (sad.md §5 — no `cli.md` by decision, see the report).
+- **Producer:** match context (not built yet). Until it ships, nothing publishes `MatchCreated` at runtime: the temporary dev-only pairing CLI creates games directly (sad.md §5 — no `cli.md` by decision, see the report); the handler is exercised by tests.
 - **Consumer:** game — `CreateGameFromPairing`.
 
 | Field | Type | Origin |

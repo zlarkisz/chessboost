@@ -166,7 +166,7 @@ Light Clean Architecture inside one bounded context, following the repo conventi
 
 **Override note — `EventPublisher` is a port in `application`, not `domain`.** It speaks `shared/events` types, which `domain` may not import (`.dependency-cruiser.cjs` rule `domain-only-own-domain`), while `application-only-shared-events` allows it. All other ports stay in `domain`.
 
-**Temporary pairing CLI (in `game`).** Until the match feature ships, scripted games get their pairing from a dev-only CLI `create-pairing` in `game/presentation`: in production it runs only inside the server container (the author, through access to the NAS) — in dev and e2e it runs on the host as a server package script — exposes no HTTP or WebSocket endpoint, takes the nicknames from the Cloudflare Access allowlist mapping, and calls the `PublishDevPairing` use case, which publishes `MatchCreated` through the `EventPublisher` port, so game is created by the real event path. **Decision override:** the CLI moved from `match` to `game` — rationale: from `match/presentation` it could not publish (`presentation-via-application` forbids `shared/`, `no-cross-bc` forbids game's port), and making the bus shared for a throw-away CLI is premature. `MatchCreated` still belongs to match; game publishes it only through this CLI. It is removed when the match feature ships (§11); where the `EventPublisher` port lives once two contexts publish is decided then.
+**Temporary pairing CLI (in `game`).** Until the match feature ships, scripted games get their pairing from a dev-only CLI `create-pairing` in `game/presentation`: in production it runs only inside the server container (the author, through access to the NAS) — in dev and e2e it runs on the host as a server package script —, exposes no HTTP or WebSocket endpoint, takes both players' ids and nicknames as arguments, and calls `CreateGameFromPairing` directly in its own short-lived Nest application context, so the game lands in PostgreSQL. **Decision override:** the CLI lives in `game`, not `match` (from `match/presentation` it could not reach game's use cases — `presentation-via-application`, `no-cross-bc`), and it does not publish `MatchCreated`: the event bus is in-process (ADR-0006), so an event published by a separate CLI process would never reach the server. The running server picks the game up from the database — every action loads it — and the `TimerService` sweep arms its timer within 5 s. The `MatchCreated` → `CreateGameFromPairing` path is covered by tests. Removed when the match feature ships (§11).
 
 **Internal decomposition (server, `apps/server/src/`):**
 
@@ -178,13 +178,12 @@ game/
 ├── application/     use cases: CreateGameFromPairing, MakeHalfMove, Resign, OfferDraw, AnswerDraw,
 │                    CancelGame, CheckTime, OfferRematch, AnswerRematch, GetSnapshot;
 │                    GameCommandQueue (one queue per game), TimerService (re-arm on boot + 5 s sweep),
-│                    PresenceRegistry, MatchCreated handler, EventPublisher port,
-│                    PublishDevPairing (temporary, for the dev CLI)
+│                    PresenceRegistry, MatchCreated handler, EventPublisher port
 ├── infrastructure/  DrizzleGameRepository, ChessJsRules, SystemTimeSource, NodeTimerScheduler,
 │                    UuidV7IdGenerator, EventPublisher adapter
 ├── presentation/    GameGateway (Socket.IO, rooms game:<id>, handshake identity), message DTOs;
-│                    TEMPORARY dev-only CLI create-pairing → PublishDevPairing (application)
-│                    publishes MatchCreated for two allowlisted players; removed when match ships
+│                    TEMPORARY dev-only CLI create-pairing: own process, calls CreateGameFromPairing
+│                    directly (no event); removed when match ships
 └── game.module.ts   binds ports to implementations
 shared/events/       GameStarted, MoveMade, GameEnded, GameNotStarted, MatchCreated
 infrastructure/db/   Drizzle connection, schema/, migrations/
@@ -222,7 +221,7 @@ C4Container
 
 - **game context** (this feature) — the `GameGateway` (Socket.IO, rooms `game:<id>`), use cases, one queue per game, timers re-armed on boot, rematch and presence. Maps to the `backend-service` surface.
 - **Event bus** (`shared/events`, in-process — game-play ADR-0006) — game publishes `GameStarted`, `MoveMade`, `GameEnded`, `GameNotStarted` after commit; game consumes `MatchCreated`.
-- **match context** (built by its own feature; until then the temporary pairing CLI in game stands in for it) — publishes `MatchCreated` with both players' `playerId`, nickname and optional rating, from which game creates a game.
+- **match context** (built by its own feature; until then the temporary pairing CLI in game creates games directly, without the event) — publishes `MatchCreated` with both players' `playerId`, nickname and optional rating, from which game creates a game.
 - **Sign-in / auth context** (planned) — identifies the signed-in person; game asks it through a port at the Socket.IO handshake and then checks the person is one of the game's two players.
 
 The **Web app** maps to the `web-frontend` surface.
@@ -948,7 +947,7 @@ Each top-3 goal from §1 expanded into a full scenario:
 |---|---|---|---|
 | Product: circle 1 does not finish the 10 scripted games, so the «≥ 9/10» gate for boosts is never measured (PRD §7) | High | Game slots agreed with the friends in advance; a tracker of scripted games (scenario, date, result, notes) | Gleb Bufin |
 | The clock model misses «≤ 0.5 s difference» or the timeout scripted game stays red | High | The clock spike runs first; on failure revisit game-play ADR-0004; the scope-cut decision is due at the end of implementation week 1 (PRD §8) | Gleb Bufin |
-| The match context is not built, so scripted games have no pairing source | High | The temporary pairing CLI in `game/presentation` (§5) publishes `MatchCreated` for two allowlisted players — runs inside the server container only, by the author with access to the NAS; no network endpoint of any kind. Removed when the match feature ships | Gleb Bufin |
+| The match context is not built, so scripted games have no pairing source | High | The temporary pairing CLI in `game/presentation` (§5) creates a game for two players named on the command line — in production runs inside the server container only, by the author with access to the NAS; no network endpoint of any kind. Removed when the match feature ships | Gleb Bufin |
 | Server tooling is not installed (empty `main.ts`, no Jest config, no Drizzle); unusual pins `pnpm@12.16.1` / TypeScript ^6.0 may not install | Medium | First break-tasks task: server skeleton with `make test` and `make arch` green | Gleb Bufin |
 | Everything that must be single — queue, timers, event bus, presence — lives in one process | Medium | Scale-out triggers in §7 → revisit game-play ADR-0002 / 0003 / 0004 / 0006 | Gleb Bufin |
 | chess.js validates FEN on load and may reject boost positions (game-play ADR-0005) | Medium | Check during the boosts architecture-design; fallback: a no-validation mode or another adapter behind `ChessRules` | Gleb Bufin |
