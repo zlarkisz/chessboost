@@ -45,7 +45,7 @@
         "AC-32",
         "AC-33"
       ],
-      "dod": "clock unit tests with a fake TimeSource pass for the increment (3+2 gives 3:02), the deadline boundary, the not-yet-running main clock and the 20 s / 60 s abort windows",
+      "dod": "clock unit tests with a fake TimeSource pass for the increment (3+2 gives 3:02 even after 5 s elapsed before the first own half-move), the deadline boundary, the not-yet-running main clock and the 20 s / 60 s abort windows",
       "files_hint": [
         "apps/server/src/game/domain/clock/",
         "apps/server/src/game/domain/ports/time-source.ts",
@@ -377,12 +377,15 @@
         "AC-06",
         "AC-29b"
       ],
-      "dod": "make arch is green, the server boots and re-arms timers, create-pairing (own process, no event) writes a game both players can join and the running server arms its timer within one sweep, and an overdue game ends exactly once on boot",
+      "dod": "make arch is green, the server boots and re-arms timers, create-pairing (own process, no event) writes a game both players can join and the running server arms its timer within one sweep, and an overdue game ends exactly once on boot; the CLI exits and arms no timer itself, and make test-unit stays green without Docker",
       "files_hint": [
         "apps/server/src/game/game.module.ts",
         "apps/server/src/app.module.ts",
         "apps/server/src/game/presentation/create-pairing.cli.ts",
-        "apps/server/package.json"
+        "apps/server/package.json",
+        "apps/server/src/game/presentation/create-pairing-cli.module.ts",
+        "apps/server/test/app.bootstrap.spec.ts",
+        "apps/server/test/app.module.spec.ts"
       ]
     },
     {
@@ -405,7 +408,8 @@
         "apps/web/vitest.config.ts",
         "apps/web/nuxt.config.ts",
         "apps/web/package.json",
-        "pnpm-lock.yaml"
+        "pnpm-lock.yaml",
+        ".env.example"
       ]
     },
     {
@@ -558,7 +562,8 @@
         "apps/web/eslint.config.mjs",
         "apps/web/nuxt.config.ts",
         "packages/contracts/package.json",
-        "packages/contracts/eslint.config.mjs"
+        "packages/contracts/eslint.config.mjs",
+        "apps/server/tsconfig.eslint.json"
       ]
     }
   ]

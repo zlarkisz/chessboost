@@ -837,7 +837,7 @@ One NestJS server process — exactly **one replica**, because the per-game queu
 **Circle 1 hosting (inline decision, no ADR — moving takes hours):** the author's home NAS (UGREEN DXP2800 GT, x86-64, 8 GB RAM, Docker via UGOS App Center).
 
 - `docker compose` with three services: `postgres`, `server` (exactly 1 replica), `web`.
-- Public access through **Cloudflare Tunnel** on a subdomain of `chessboost.games` (e.g. `play.chessboost.games`); no router ports are opened, the NAS admin UI is never exposed, and the containers get no access to the NAS file volumes.
+- Public access through **Cloudflare Tunnel** on a subdomain of `chessboost.games` (e.g. `play.chessboost.games`), **one origin for web and server**: the tunnel routes `/socket.io/*` to `server` and everything else to `web`, so the Cloudflare Access cookie reaches the socket handshake and no CORS is needed (dev mirrors it with the Nuxt dev proxy); no router ports are opened, the NAS admin UI is never exposed, and the containers get no access to the NAS file volumes.
 - Backup: a daily `pg_dump` to a separate NAS volume.
 - Deploy = a short restart; games continue per AC-29b (time while down counts against the side to move).
 
