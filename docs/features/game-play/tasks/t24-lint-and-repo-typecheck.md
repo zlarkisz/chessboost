@@ -4,7 +4,7 @@ title: "Add ESLint and a repo-wide make lint, and make typecheck cover server, c
 layer: "wiring"
 deps: ["T2"]
 acs: []
-files_hint: ["Makefile", "pnpm-lock.yaml", "apps/server/package.json", "apps/server/eslint.config.mjs", "apps/web/package.json", "apps/web/eslint.config.mjs", "apps/web/nuxt.config.ts", "packages/contracts/package.json", "packages/contracts/eslint.config.mjs"]
+files_hint: ["Makefile", "pnpm-lock.yaml", "apps/server/package.json", "apps/server/eslint.config.mjs", "apps/server/tsconfig.eslint.json", "apps/web/package.json", "apps/web/eslint.config.mjs", "apps/web/nuxt.config.ts", "packages/contracts/package.json", "packages/contracts/eslint.config.mjs"]
 owner: "Gleb Bufin"
 estimate: "S"
 status: "todo"
@@ -20,18 +20,18 @@ Every task's DoD asked for "lint + typecheck clean", but the repo had no linter 
 
 ## What
 
-- Server and `packages/contracts`: `eslint.config.mjs` with `@eslint/js` and `typescript-eslint`, type-aware (`parserOptions.projectService: true`), `recommendedTypeChecked`, and `@typescript-eslint/no-floating-promises: "error"` set explicitly. Install: `pnpm add -D eslint @eslint/js typescript-eslint` in both packages.
+- Server and `packages/contracts`: `eslint.config.mjs` with `@eslint/js` and `typescript-eslint`, type-aware, pointed at a separate `apps/server/tsconfig.eslint.json` (`noEmit`; includes `src`, `test` and the config files; `types: ["node", "jest"]`) so tests and configs are linted too — the build `tsconfig.json` stays `src`-only, `recommendedTypeChecked`, and `@typescript-eslint/no-floating-promises: "error"` set explicitly. Install: `pnpm add -D eslint @eslint/js typescript-eslint` in both packages.
 - Web: the `@nuxt/eslint` module in `nuxt.config.ts` and `eslint.config.mjs` built with `withNuxt()`. Run `nuxi prepare` before the first lint — it generates `.nuxt/eslint.config.mjs`. Install: `pnpm add -D eslint @nuxt/eslint` in `apps/web`.
 - A `lint` script in each of the three packages; `make lint` runs `pnpm -r lint`.
 - `make typecheck` covers the server, `@chessboost/contracts` and web (`nuxi typecheck`).
 - `make test-unit` runs `pnpm -r test:unit` — unit tests only, no Docker, no `.env`, safe inside the Claude sandbox. Add a server `test:unit` script (Jest; today every test is a unit test). Later tasks add their own `test:unit` scripts (T18 for web) and T8 narrows the server one.
 - Fix what the linter finds in the T1/T2 code. Do not disable rules to make it pass.
 
-**Files:** `Makefile`, `pnpm-lock.yaml`, `apps/server/package.json`, `apps/server/eslint.config.mjs`, `apps/web/package.json`, `apps/web/eslint.config.mjs`, `apps/web/nuxt.config.ts`, `packages/contracts/package.json`, `packages/contracts/eslint.config.mjs`
+**Files:** `Makefile`, `pnpm-lock.yaml`, `apps/server/package.json`, `apps/server/eslint.config.mjs`, `apps/server/tsconfig.eslint.json`, `apps/web/package.json`, `apps/web/eslint.config.mjs`, `apps/web/nuxt.config.ts`, `packages/contracts/package.json`, `packages/contracts/eslint.config.mjs`
 
 ## Definition of Done
 
-- [ ] `make lint` is green on the current code.
+- [ ] `make lint` is green on the current code, including `apps/server/test/` and the config files.
 - [ ] Mutation check: an un-awaited async call in `apps/server/src` makes `make lint` fail; remove it afterwards.
 - [ ] `make typecheck` is green and covers all three packages: a type error in web makes it fail.
 - [ ] `make arch` is green.

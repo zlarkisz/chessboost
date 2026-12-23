@@ -45,6 +45,7 @@ Socket.IO with rooms `game:<id>`, acks and heartbeat ([ADR-0002](../adr/0002-soc
 
 ## Notes
 
+- No CORS: web and server share one origin — the Nuxt dev proxy in dev (T18), Cloudflare Tunnel path routing `/socket.io/*` → server in production (sad §7). Do not enable cross-origin access on the gateway.
 - Shares `game.gateway.ts` with T15 and T16, so those run after this task.
 - The server runs on `NodeAdapter` ([repo ADR 0004](../../../adr/0004-nestjs-node-adapter-for-http.md)). First confirm that `@nestjs/platform-socket.io` works on it; if it does not, revisit ADR 0004 instead of working around it in the gateway.
 - `@chessboost/contracts` exports TS source only (T2). Type imports are fine; before importing a value at runtime (e.g. `ERROR_CODES` to validate codes), add a build step to the package (`tsc` to `dist/`, `exports` → `dist`) — Node does not run `.ts` from `node_modules`.
